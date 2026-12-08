@@ -2,92 +2,390 @@
 
 ## What it is
 
-A self-contained deck that can stand in for SATI when SATI can't be reached. SATI's own
-plan ([REMOTE.md](https://github.com/aiontrust/ai-dev-assistant/blob/main/docs/REMOTE.md))
-treats the phone and glasses as remotes for the home PC; this is different: it has its own
-brain, smaller, and needs nothing else to work.
+**SATI's mobile home.** When the owner travels, the cyberdeck is the only computer they
+carry: it runs SATI ([aiontrust/ai-dev-assistant](https://github.com/aiontrust/ai-dev-assistant))
+in full and does everything any laptop or PC would. It is not a backup and not a cut-down
+SATI; it's where SATI lives on the road.
 
-It is a **backup**, not a second SATI. When it can reach the home PC it brings itself up to
-date and hands back what it learned; the home PC stays the one that's right.
+In an Apache 2800 case: the screen in the lid, the keyboard and the Reticulum radios on a
+top panel, the computer, battery and fans on a lower deck underneath.
+
+(The repository keeps its first name, `backup-device`, from when this was planned as a
+backup.)
 
 ### Goals
 
-1. Works with every radio off: no Wi-Fi, no internet, no cloud keys.
-2. Voice in and out, like SATI.
-3. Carries SATI's memories and library, read-only at first.
-4. Runs a full day on battery for occasional use; a few hours of continuous talking.
-5. Light enough to stay in a bag: about 1 kg or less.
-6. Holds no secrets worth stealing: no API keys on the device, the disk encrypted.
+1. **Runs SATI as it is:** its Docker setup, the HUD, the backend, the sandboxes, voice,
+   memory and the library, from the ai-dev-assistant repository, unchanged.
+2. **Works with the internet and without it.** Online: Claude, Neon, Google speech, as at
+   home. Offline: a local model (LM Studio or Ollama), SQLite and the library, with no
+   network at all.
+3. **A full computer:** browser, files, terminal, editor, anything a Linux PC runs.
+4. **Fast enough for local models:** 7-14B models at usable speed, so a strong integrated GPU
+   and 32-64 GB of memory.
+5. **The Reticulum bridge:** LoRa, Wi-Fi and Tailscale joined, so the phone reaches SATI
+   with or without a network.
+6. **Battery and mains:** a few hours of work on battery; full speed plugged in.
+7. **Safe if lost:** the disk encrypted, keys revocable.
 
-### Not goals (for now)
+## How it fits together
 
-- Matching Claude. A Pi runs a 3-4B model: good for notes, facts and simple questions,
-  weak at code.
-- The IDE, the sandboxed shell or the HUD. The deck has its own simple screen.
-- Being reachable from outside. It answers only its own screen and keyboard.
+```
+ ┌───────────────────────────── the deck (Apache 2800) ─────────────────────────────┐
+ │ LID          screen (the biggest that fits)                                      │
+ │──────────────────────────────────────────────────────────────────────────────────│
+ │ TOP PANEL    keyboard · T-Beam RNode (OLED, NeoPixel) · push to talk ·           │
+ │              status OLED and light · mic · folding antenna                       │
+ │──────────────────────────────────────────────────────────────────────────────────│
+ │ LOWER DECK   computer (Linux, Docker: SATI) · NVMe · battery · 5 V rail ·        │
+ │              ESP32 watchdog · USB hub · speaker · fans                            │
+ └──────────────────────────────────────────────────────────────────────────────────┘
+      T-Beam ── LoRa ──▶ Heltec V3 RNode (the A13's own) ── Bluetooth ──▶ A13 (Sideband)
+      Wi-Fi, Tailscale ──────────────────────────────────────────────────────────────▶ A13, anywhere
+```
 
-## Hardware
+## The computer (to choose)
 
-Full list and prices in [../hardware/BOM.md](../hardware/BOM.md). The choices:
+What it has to do: Docker with SATI's stack (backend, HUD, `docker-guard`, the sandboxes),
+a desktop and browser, and local models at the same time. That means a modern x86 CPU, a
+strong integrated GPU for the models, 32-64 GB of memory, an NVMe drive, Wi-Fi and
+Bluetooth, a video output for the lid screen, and power from a battery.
 
-| Part | Choice | Why |
+**Not the ZimaBoard.** The ZimaBoard 2 (Intel N150, 4 cores, at most 16 GB, a weak GPU) suits
+the Apache NAS's job (Docker and a small model for the library) but not SATI with 7-14B
+models and a desktop on top.
+
+Candidates:
+
+| | Framework Laptop 13 mainboard, AMD Ryzen AI 300 | LattePanda Sigma | Minisforum BD795i SE |
+|---|---|---|---|
+| What it is | A laptop's mainboard, run on its own | A single-board PC | A mini-ITX motherboard |
+| CPU / GPU | Ryzen AI 5 340 to AI 9 HX 370; Radeon 800M graphics (890M on the HX 370) | Intel Core i5-1340P, 12 cores; Intel Iris Xe (80 EU) | Ryzen 9 7945HX (mobile, desktop-class power); small Radeon graphics |
+| Memory | DDR5 SO-DIMM, up to 96 GB | Up to 32 GB LPDDR5-6400 | Not read |
+| Storage | M.2 2280 NVMe | 2 × M.2 NVMe (PCIe 4.0 and 3.0) | Not read |
+| Wi-Fi | M.2 slot for a Wi-Fi card | M.2 E-key slot (AX210); card not included | Not read |
+| Video | USB-C with DisplayPort | HDMI 2.1, 2 × Thunderbolt 4, **internal eDP connector** | Not read |
+| Power | USB-C PD | 19-20 V DC jack (5.5 × 2.5 mm), plus a USB-C input (PD not stated) | Not read |
+| Extras | Its own fan and heatsink module | **ATmega32U4 with GPIO on board**; 2 × 2.5 GbE | 170 × 170 mm |
+| Size | To measure | 146 × 102 × 24 mm | 170 × 170 mm |
+| Price | To check | To check (not on the product page) | $383.90 (sold out, December 2026) |
+| Verified? | **No:** Framework's site refused the fetch; these are from memory, check them | Yes, LattePanda's spec page | Partly; its specs tab wasn't readable |
+
+**Recommendation: the Framework mainboard with a Ryzen AI 9 HX 370 and 64 GB**, once its
+specs are confirmed on Framework's site:
+
+- The strongest graphics of the three for local models, and memory that can grow to 96 GB,
+  which is what decides how big a model fits.
+- **USB-C PD power**, so a 100 W USB-C power bank powers it directly: no 12 V conversion.
+- **USB-C DisplayPort**, so a portable monitor in the lid can take video and power on one
+  USB-C cable.
+- A real laptop board: tuned for battery, with sleep, and designed to run cooled in a thin
+  space.
+
+The LattePanda Sigma is the alternative if a bare panel goes in the lid (its eDP connector
+drives one directly) or if its on-board microcontroller should take the ESP32's place, at
+the cost of 32 GB and weaker graphics. The BD795i SE is a desktop-class chip: too hungry for
+a battery and weak graphics for models, so no.
+
+**To measure on the chosen board:** tokens per second for 7B and 14B models in LM Studio
+(Vulkan on AMD), watts idle and while answering, and temperature with the fans.
+
+**Operating system:** Debian 13 or Ubuntu 24.04 (x86-64), a light desktop, Docker Engine,
+full-disk encryption at install. On Linux, Docker reaches USB devices and the local network
+directly, which Docker Desktop on Windows couldn't (see SATI's REMOTE.md).
+
+## Inside the case: layered
+
+Custom, designed here; none of the Apache NAS layout carries over (its router frame,
+antenna array and cradle came from a repurposed AT&T BGW320). The NAS shares only parts: the
+case, the ESP32 watchdog parts and the 5 V converter.
+
+**Room** (from public Apache 2800 sizes; assumed until measured):
+
+- Inside: about 302 × 229 mm (11.9 × 9 in).
+- Base: about 104 mm (4.1 in) from the floor to the rim. Lid: about 31 mm (1.2 in) deep.
+
+**The layers, bottom up:**
+
+1. **Lower deck** (floor to about 70 mm): the computer with its cooler, the NVMe, the
+   battery, the 5 V converter, the ESP32 watchdog, the USB hub and the speaker. Heavy parts
+   low and toward the hinge side, so the open case doesn't tip back.
+2. **Air gap and fans** between the lower deck's parts and the panel.
+3. **Top panel** (about 75-85 mm up, a removable printed plate): the keyboard, the T-Beam
+   RNode (the deck's own node) with its OLED and NeoPixel showing, the push-to-talk button, the watchdog's status OLED and light, the mic,
+   and the T-Beam's antenna on a mount that folds flat.
+4. **Lid:** the screen.
+
+**The top panel comes out** for access to the lower deck: it rests on printed standoffs and
+is held by magnets or a few thumb screws, with a service loop in the cables that cross it
+(keyboard, radios, buttons).
+
+**Fans and airflow:**
+
+- Two 60-80 mm fans in the lower deck: one pulling air in at the front, one pushing it out at
+  the back, across the computer's cooler. The computer keeps its own fan.
+- Vent slots along the edges of the top panel let air in and out of the lower deck; hot air
+  leaves upward through the open lid.
+- **The ESP32 runs the case fans** by temperature (ESPHome's PWM fan control and the AHT20),
+  so they're quiet when cool and fast when the model is working.
+- **Lid closed, no air moves:** sleep or light use only. Running hard with the lid shut
+  needs vents through the case wall (drilled, with dust filters), which ends the case
+  being waterproof. Open question.
+
+**Ports and charging:** the computer's ports, the charging input and one or two USB ports
+are reached at the edge of the top panel with the lid open, so the case isn't cut.
+
+**Printed parts:** ASA or PETG, never PLA (it softens at about 60 °C in a closed case).
+Measure every assumed dimension before printing what depends on it. CAD goes in `cad/` once
+the computer, keyboard and screen are chosen and the case is measured.
+
+### The screen fills the lid
+
+The biggest screen that fits inside the lid.
+
+- Flat area: about 302 × 229 mm inside, less about 10 mm clear of the gasket all round:
+  about **281 × 208 mm**, less the rounded corners.
+- Depth: about 31 mm, shared between the screen and whatever stands above the base rim when
+  the lid closes (the keyboard on the top panel).
+
+| Panel | Typical outline | Fits 281 × 208? |
 |---|---|---|
-| Computer | Raspberry Pi 5, 16 GB | Enough memory for a 4B model plus speech; the most support and spare parts |
-| Storage | 256-512 GB NVMe SSD on an M.2 HAT | Models, Wikipedia (~100 GB with pictures) and maps; far faster and tougher than a microSD |
-| Cooling | Active cooler | The model keeps the CPU busy; without it the Pi slows down |
-| Screen | 7-8" HDMI or DSI touchscreen | Readable, fits a small case |
-| Keyboard | Compact USB or Bluetooth, or built into the case | Typing when talking isn't possible |
-| Audio | USB microphone and a small USB or 3.5 mm speaker | Simple, no drivers |
-| Power | USB-C PD power bank, 20,000 mAh+, 27 W+ (5 V 5 A) | The Pi 5 needs 5 A for full USB power; a bank is replaceable and airline-safe |
-| Clock | RTC battery for the Pi 5 | Keeps the time with no internet, so sync order is right |
-| Radio (optional) | Meshtastic LoRa board (e.g. a Heltec or RAK node) over USB | Off-grid text messaging |
-| Case | A rugged hard case, or 3D-printed | Starts as a box; a custom case once the parts are settled |
+| 10.1" 16:10, 1920 × 1200 | about 230 × 150 mm | Yes |
+| **11.6" 16:9, 1920 × 1080** | about 270 × 170 mm | **Yes: the likely choice** |
+| 12.3" 3:2 (tablet panel, 2736 × 1824 class) | about 267 × 189 mm | Just; most screen |
+| 13.3" 16:9 | about 305 × 190 mm | No: too wide |
 
-Open questions:
-- Screen size against battery life (a bigger screen draws more).
-- Built-in keyboard (a clamshell like a laptop) or separate.
-- Whether to add a small always-on display for status (battery, sync age).
+Two ways to build it:
 
-## Software stack
+1. **A thin portable monitor** (11.6", 8-10 mm, USB-C in): one USB-C cable for video and
+   power from a Framework board. Recommended.
+2. **A bare eDP panel** (3-4 mm): thinner, and the LattePanda Sigma drives one from its own
+   connector; other boards need a driver board.
 
-Everything runs on the Pi, offline. Raspberry Pi OS (64-bit, Bookworm or newer).
+Points for the layout:
+
+- A screen weighs about 300-500 g; its mount has to hold that with the lid open and the
+  case carried, never touching the gasket.
+- A thin pad on the screen's face keeps it off the keyboard when closed.
+- The lid hinges at the back: the screen's cable runs along the hinge side with a loose loop
+  that doesn't pinch. A thin flexible cable bends better than a round one.
+- A stay or a strap holds the lid at about 100-110°.
+- Closed, the lid's 31 mm holds the screen (8-10 mm), its pad and the keyboard's height
+  above the rim: the keyboard has to be low profile, or the top panel sits lower.
+
+## The ESP32 watchdog and companion
+
+The computer has no pins for buttons, lights or fans, so an ESP32 does the physical side.
+It uses the same parts as the Apache NAS's watchdog (an **ESP32-DevKitC-32UE**, a 5 V
+relay, an AHT20), and runs from the always-on 5 V rail, so it stays alive while the computer
+is off.
+
+| Job | Parts | ESP32 pin |
+|---|---|---|
+| Power the computer on and off | A 5 V relay, COM/NO across the computer's power-button contacts (how to reach them depends on the board) | GPIO26 → relay IN |
+| Temperature and humidity in the lower deck | AHT20 (I2C 0x38) | GPIO21 SDA, GPIO22 SCL, 3V3 |
+| Case fans | Two 4-pin PWM fans | PWM out on a free GPIO each; tach in optional |
+| Push to talk | A button on the top panel, to GND | GPIO27, internal pull-up |
+| Status light | One NeoPixel on the top panel | a free GPIO, e.g. GPIO25 |
+| Status screen, always on | 0.96" SSD1306 OLED, same I2C bus | GPIO21/22 |
+| Battery gauge | INA219 or INA226, same I2C bus | GPIO21/22 |
+| Position and time | A UART GNSS module with a patch antenna (u-blox M8/M10 class, or a Quectel L76K / ATGM336H), under the top panel with sky view when the lid is open | GPIO16 RX ← module TX, GPIO17 TX → module RX (UART2), 3V3 |
+
+**Watchdog behaviour** (check on the bench):
+
+- **Power on:** relay closed 0.5 s, a short press of the power button.
+- **Hung:** if the computer stops answering on USB serial for a few minutes, hold 5 s (force
+  off), wait, then 0.5 s to start it again.
+- **Battery low:** ask the computer to shut down cleanly; force off if it hasn't after a
+  minute; don't restart until charged.
+- **Too hot:** fans to full; tell the computer (SATI can unload the model); force off if it
+  keeps climbing.
+- **Before wiring the relay:** short the power-button contacts by hand to confirm a short
+  press starts it and a long one forces it off.
+
+**Talking to the computer:** USB serial, short text lines both ways: `btn ptt down`,
+`bat 14.8V 2.1A 71%`, `env 41.5C 30%`, `fan 60%`, `gps 3D 40.7128 -74.0060 12m`,
+`time 2026-12-08T15:04:05Z`, `led thinking`, `oled <line 1>|<line 2>`, `ping`. A small service on the computer passes push to talk to SATI's HUD and shows SATI's
+state on the light and OLED.
+
+**GNSS:** ESPHome's `gps` component reads the module on UART2 and its `time` platform takes
+the time from it, so the deck has its position and the right clock with no internet. It
+needs sky view: the top panel is plastic, so a fix comes with the lid open; with the lid
+closed the last fix is kept. The module draws about 30 mA.
+
+**Firmware: ESPHome**, in this repo's `firmware/companion/`. The watchdog logic (relay,
+limits, fans) runs on the ESP32 itself, so it works with the computer off or hung. The
+ESP32's Wi-Fi stays off; it talks over USB serial through ESPHome's `uart` component with
+its logger moved off that port. To try on the bench first.
+
+The RNodes are ESP32 boards too, but run RNode firmware, which takes the whole board.
+
+## Power
+
+Depends on the computer. For the recommended Framework board:
+
+```
+mains: 100 W USB-C charger ─┐
+                            ├── computer (USB-C PD, up to 100 W)
+battery: 100 W USB-C PD ────┘        └── lid screen (USB-C from the computer)
+
+battery's second port ── USB-C PD trigger, 12 V ── fuse ── 5 V converter (always on) ──┬── ESP32 watchdog, relay
+                                                                                       ├── case fans
+                                                                                       └── powered USB hub
+```
+
+- **The battery:** a USB-C PD bank of just under 100 Wh (the airline limit) with two USB-C
+  outputs, one of 100 W for the computer. Swappable: carry a second for a long day.
+- **The always-on 5 V rail** comes from the bank's second port through a 12 V trigger and
+  the same DFRobot DFR1202 converter as the NAS, so the watchdog and fans keep running when
+  the computer is off. One common ground; a fuse on the 12 V side.
+- **Some banks switch off at low draw,** which would cut the watchdog while the computer is
+  off. Check the chosen bank with only the ESP32 running.
+- **Plugged in:** a 100 W USB-C charger runs the computer and charges the bank.
+
+**Power budget** (estimates; measure on the real board):
+
+| Load | Typical | Peak |
+|---|---|---|
+| Computer (Ryzen AI 300 class) | 8-15 W light use | 45-60 W with a model answering |
+| Screen, 11.6" | 4-6 W | 8 W |
+| Fans (2) | 1-2 W | 4 W |
+| USB hub, keyboard, mic, speaker | 1-2 W | 3 W |
+| T-Beam, ESP32, sensors, OLEDs | 1 W | 3 W |
+| **Total** | **about 15-26 W** | **about 78 W** |
+
+About 4-6 hours of light use on a 99 Wh bank; much less with a model working hard. Heavy
+model work is best plugged in.
+
+## Radio: Reticulum over LoRa
+
+The same plan as SATI's REMOTE.md ("Off the grid: Reticulum over LoRa"), on the deck.
+Reticulum, not Meshtastic: Python like SATI, encrypted end to end with identities, and it
+runs over LoRa, Wi-Fi or the internet alike. Details:
+[../hardware/RETICULUM.md](../hardware/RETICULUM.md).
+
+**Two nodes, each with its own RNode, 915 MHz (US):**
+
+1. **The deck's node:** a LilyGO T-Beam with an Adafruit NeoPixel, a small OLED, a
+   tactical-style antenna and a 3D-printed case, following Mark Qvist's guide on
+   unsigned.io, on the top panel, USB to the computer. (The deck's position comes from the
+   GNSS module on the ESP32, not from the T-Beam.)
+2. **The A13's node:** a bare Heltec LoRa32 V3 reflashed from Meshtastic to RNode, paired
+   with the A13 by Bluetooth. The A13 is a separate node with its own radio: it stays with
+   the phone, not in the deck, so the phone reaches the deck over LoRa when away from it.
+
+The NAS's Heltec V4 stays on Meshtastic, as apache-nas has it; it isn't part of this network.
+
+**On the deck:**
+
+- `rnsd` holds the T-Beam as Reticulum's shared instance; everything else connects to it.
+- **SATI's Reticulum service** (planned in SATI's REMOTE.md) runs on the deck beside Docker,
+  so messages to SATI's LXMF address get answers from SATI, from whichever model is active.
+  Only approved identities; over LoRa, chat and status only.
+- **MeshChat** is the deck's messaging app, in the browser, on a port other than SATI's 8000.
+- **The deck is the bridge** (`enable_transport = Yes`): LoRa, Wi-Fi and Tailscale joined,
+  so the A13 reaches SATI over LoRa (through the Heltec), Wi-Fi, or mobile data
+  (Tailscale). On battery, bridging is a switch, since it keeps Wi-Fi and the radio on.
+
+**How a message travels.** SATI has its own Reticulum identity and LXMF address, separate
+from the deck's radio and from the owner's MeshChat identity. SATI's backend runs on the deck,
+so its Reticulum service reaches the radio without any network in between:
+
+```
+SATI's backend ─▶ SATI's Reticulum service (SATI's own address)
+                    ─▶ rnsd on the deck (the bridge)
+                         ├─▶ T-Beam on USB ── LoRa ──▶ Heltec ── Bluetooth ──▶ A13 (Sideband)
+                         ├─▶ Wi-Fi ─────────────────────────────────────────▶ A13 on the same network
+                         └─▶ Tailscale ─────────────────────────────────────▶ A13 on mobile data
+```
+
+Replies come back the same way. Reticulum picks whichever path is up; Sideband on the A13
+addresses SATI the same way every time. That's why the deck needs the RNode on USB on one
+side and Wi-Fi and Tailscale on the other.
+
+**What LoRa is for:** short text, status and positions (roughly 1-20 kbit/s), not voice.
+
+### Maps and positions: ATAK
+
+ATAK-CIV on the A13 shows positions, markers, routes and chat on a map. On the deck:
+
+- **A TAK server** (FreeTAKServer or OpenTAKServer), reachable only on the deck, the tailnet
+  and over Reticulum by approved devices.
+- **A CoT bridge** beside `rnsd`: it carries ATAK's positions and chat over Reticulum
+  (compressed and split to fit its packets), so ATAK works over LoRa through the T-Beam and
+  the A13's Heltec, with ATAK itself unchanged. Adapted from Parallel's MIT-licensed
+  `cot_bridge.py`.
+- **SATI on the map:** SATI posts the deck as a marker and reads where the A13 is, for the
+  HUD's globe and HOME / AWAY dots.
+- **The deck's own position:** a GNSS module on the ESP32 watchdog (like the NAS's optional
+  GNSS module), passed to the computer over the ESP32's serial link. No USB GPS.
+
+To check first: whether the bridge's phone side can share Sideband's Reticulum on the A13.
+Fallback: Meshtastic's ATAK plugin (it would mean reflashing the radios). Details:
+[ATAK.md](ATAK.md).
+
+**Rules:** at normal power, 915 MHz is licence-free in the US (FCC Part 15). Licence-free
+settings only, because amateur bands don't allow encryption.
+
+## Software
 
 | Job | Choice | Notes |
 |---|---|---|
-| Model | Ollama with a 3-4B model (Llama 3.2 3B, Qwen 3 4B, Gemma 3 4B) | Tested in phase 1; pick on speed and answer quality |
-| Listening | whisper.cpp, `base.en` or `small.en` | Runs on the CPU; `base.en` is near real time on a Pi 5 |
-| Speaking | Piper | Fast, natural-sounding, many voices |
-| Wake / push to talk | A button first; a wake word later (openWakeWord) | A button is reliable and saves battery |
-| Data | SQLite, one file | Same tables as SATI (see [INTEGRATION.md](INTEGRATION.md)) |
-| Search by meaning | nomic-embed-text through Ollama | The same model SATI's library uses, so vectors carry over |
-| Reference | Kiwix (`.zim` files: Wikipedia, iFixit, medical, survival guides) | Read through kiwix-serve's local API |
-| Maps | Offline tiles (PMTiles or OsmAnd data) | Phase 3 |
-| Radio | Meshtastic Python library | Phase 4, optional |
-| App | One small Python service plus a full-screen page in the browser | Shaped like SATI's API so it can later point at SATI |
+| OS | Debian 13 or Ubuntu 24.04, x86-64, light desktop | Encrypted at install |
+| SATI | ai-dev-assistant's `docker compose up` | Unchanged; `.env` on the encrypted disk |
+| Local models | LM Studio (SATI's offline default) or Ollama, on the host with GPU acceleration | Plus nomic-embed-text for the library |
+| Data | Neon online; SQLite offline (SATI's own fallback) | |
+| Radio | `rns`, `lxmf`, `rnsd`, SATI's Reticulum service, MeshChat | On the host, beside Docker |
+| Maps | ATAK-CIV on the A13; FreeTAKServer or OpenTAKServer and the CoT bridge on the deck; the deck's position from the ESP32's GNSS | See [ATAK.md](ATAK.md) |
+| Watchdog link | A small service between the ESP32 and SATI | This repo, `software/` |
+| Offline extras | Kiwix (offline Wikipedia, manuals), offline map tiles for ATAK | Later |
 
-Not Docker on the deck at first: one service and Ollama run directly with systemd. It's
-lighter on the Pi and starts faster. This can change if it makes integration easier.
+**For SATI (in its own repo, later):** speech without the internet (SATI's voice uses Google
+Speech-to-Text today; whisper.cpp and Piper would cover offline), the Reticulum service
+from its REMOTE.md, and CoT: posting the deck as a marker and reading positions for the HUD.
 
 ## Phases
 
-Each phase ends with something that works on its own.
-
-1. **Talks offline.** The Pi set up (a script in `software/`), Ollama with a chosen model,
-   push-to-talk voice in and out, and a plain chat screen. Measure: seconds from finishing
-   speaking to the start of the answer, and battery hours.
-2. **Remembers.** SQLite with SATI's tables; memories and library entries loaded from an
-   export of SATI; the assistant uses them like SATI does. The library searched by meaning.
-3. **Knows things.** Kiwix and maps, and assistant tools to search them.
-4. **Off-grid messaging (optional).** Meshtastic: read and send messages, and ask the
-   assistant to.
-5. **Joins SATI.** Sync with the home PC (see [INTEGRATION.md](INTEGRATION.md)). Done in
-   both repos.
+1. **The computer on the bench.** Board, memory, NVMe, Wi-Fi, a screen; Linux, Docker and
+   SATI running; LM Studio with a 7-14B model. Measure tokens per second, watts and
+   temperatures.
+2. **Power and the watchdog.** Battery, 5 V rail, ESP32 with relay, fans, sensors, GNSS,
+   push to talk, light and OLED.
+3. **Reticulum.** Both RNodes (the deck's T-Beam, the A13's Heltec) flashed and tested;
+   `rnsd`, SATI's Reticulum service, MeshChat; the deck bridging; the A13 reaching SATI with
+   Wi-Fi and data off.
+4. **ATAK.** The TAK server on the deck, ATAK-CIV on the A13 over Wi-Fi first, then the CoT
+   bridge over Reticulum and LoRa; the deck's position; SATI on the map.
+5. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
+   mount; print, assemble, and test heat with the lid open and closed.
+6. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
 
 ## Security
 
-- No API keys or cloud credentials on the deck, ever. It doesn't need them.
-- Full-disk encryption (LUKS) with a passphrase at boot. If it's lost, the data is safe.
-- Wi-Fi and Bluetooth off by default; turned on only to sync or for the keyboard.
-- The service listens on `127.0.0.1` only.
-- When it syncs with SATI (phase 5) it uses a SATI device key, so `devices revoke` on the
-  home PC cuts it off.
+SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
+
+- **Full-disk encryption** (LUKS) with a passphrase at boot. Without it, a lost deck is a
+  lost set of keys.
+- **If the deck is lost:** rotate the Anthropic key, the Google key and the Neon password,
+  and revoke its Tailscale node.
+- SATI's own rules still hold: its device gate, `docker-guard`, and the terminal and code
+  running only on the deck itself.
+- Wi-Fi and Bluetooth on only when bridging, online, or for a Bluetooth keyboard.
+- Over Reticulum, SATI answers only approved identities, chat only; bridging passes others'
+  traffic only as encrypted packets it can't read.
+- Positions are sensitive: the TAK server is never reachable from the internet, only by
+  approved devices on the deck, the tailnet or Reticulum.
+
+## Open questions
+
+- **The computer:** the Framework Ryzen AI 300 mainboard (recommended, specs to confirm), or
+  the LattePanda Sigma?
+- **Vents through the case** for running hard with the lid closed, or lid-open only?
+- **The keyboard:** low profile enough for the closed lid.
+- **The screen:** an 11.6" portable monitor, or a bare panel?
+- **Top panel access:** magnets or thumb screws?
+
+Decided: the deck is SATI's only computer on the road; Apache 2800, custom layered interior
+with fans; screen in the lid; keyboard and the deck's T-Beam RNode on the top panel; the A13
+a separate node with its own Heltec; ESPHome watchdog; the deck as the Reticulum bridge;
+ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment).

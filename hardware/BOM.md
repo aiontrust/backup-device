@@ -1,32 +1,99 @@
 # Parts list
 
-Rough prices in USD, late 2026; check before buying. "Core" is what phase 1 needs.
+Rough prices in USD, December 2026; check before buying (memory prices especially move).
+The phases are in [../docs/DESIGN.md](../docs/DESIGN.md#phases).
 
-| Part | Example | Core | Price |
-|---|---|---|---|
-| Raspberry Pi 5, 16 GB | Official | yes | $120 |
-| Active cooler | Official Pi 5 Active Cooler | yes | $5 |
-| M.2 HAT for NVMe | Official M.2 HAT+ or Pimoroni NVMe Base | yes | $12-15 |
-| NVMe SSD, 256-512 GB | Any 2230/2242 PCIe drive | yes | $30-50 |
-| microSD card, 32 GB | For first boot and recovery | yes | $8 |
-| Touchscreen, 7-8" | Official Touch Display 2 (7") or an HDMI 8" panel | yes | $60-90 |
-| USB microphone | Small omnidirectional | yes | $10-20 |
-| Speaker | Small USB-powered | yes | $10-15 |
-| Push-to-talk button | Arcade or tactile button on the GPIO | yes | $3 |
-| Power bank | USB-C PD, 20,000 mAh+, 5 V 5 A (27 W+) | yes | $40-60 |
-| RTC battery | Official Pi 5 RTC battery | yes | $5 |
-| Compact keyboard | Mini USB/Bluetooth with trackpad | yes | $20-35 |
-| Case | Rugged hard case to start; printed later | yes | $25-40 |
-| Cables | Short USB-C, micro-HDMI to HDMI, USB-A | yes | $15 |
-| Meshtastic node | Heltec V3 or RAK WisBlock, with antenna | no | $25-40 |
-| Second Meshtastic node | To test the radio (or for a phone) | no | $25-40 |
+## The computer (phase 1)
 
-**Core total: about $365-480.** With the radio pair: about $415-560.
+For the recommended Framework Laptop 13 mainboard; its parts and prices weren't readable
+from Framework's site, so confirm each there. The LattePanda Sigma alternative needs its
+own list (memory is built in; 19-20 V power).
 
-Notes:
-- The Pi 5 asks the power supply for 5 A. A bank that offers only 3 A works, but the Pi
-  limits USB power; check the bank lists 5 V 5 A.
-- 16 GB matters: a 4B model (~3 GB), whisper, Piper, the embedding model and the OS fit with
-  room to spare. 8 GB works only with smaller models.
-- Buy the SSD in a size that leaves room for full Wikipedia with pictures (~110 GB) if you
-  want it; the text-only version is ~50 GB.
+| Part | Example | Price |
+|---|---|---|
+| Mainboard | Framework Laptop 13, AMD Ryzen AI 300 (AI 9 HX 370 recommended) | To check |
+| Its cooling | Framework's fan and heatsink for that board | To check |
+| Memory, 64 GB | 2 × 32 GB DDR5 SO-DIMM, at the speed the board lists | $150-300 |
+| NVMe SSD, 2 TB | M.2 2280, PCIe 4.0 | $120-200 |
+| Wi-Fi + Bluetooth card | M.2 2230 card the board supports (e.g. AMD RZ717 or Intel AX210), with antennas | $20-35 |
+| Screen, about 11.6", in the lid | Thin 11.6" 1080p portable monitor with USB-C (video and power on one cable) | $80-150 |
+| Thin flexible USB-C cable | For the run across the lid's hinge; rated for video (DisplayPort alt mode) | $15-25 |
+| Low-profile keyboard with trackpad | Low enough for the closed lid; USB | $30-60 |
+| Powered USB hub, 4-7 ports | Compact, 5 V in | $20-30 |
+| USB microphone | Small, for the top panel | $10-20 |
+| Speaker | Small USB-powered, in the lower deck | $10-15 |
+| USB stick, 16 GB+ | For installing Linux | $8 |
+
+## Power (phase 2)
+
+See [../docs/DESIGN.md](../docs/DESIGN.md#power).
+
+| Part | Example | Price |
+|---|---|---|
+| USB-C PD power bank, under 100 Wh | Two USB-C outputs, one of 100 W; ideally a low-current ("always on") mode for the watchdog | $80-150 |
+| Second bank (optional) | For a long day away from power | $80-150 |
+| 100 W USB-C charger | Runs the deck and charges the bank when plugged in | $40-60 |
+| USB-C PD trigger cable, fixed 12 V | From the bank's second port to the 5 V converter | $10-15 |
+| Inline fuse holder and fuse | On the 12 V side | $5 |
+| 5 V converter | DFRobot DFR1202 (6-24 V in, 5 V, 16 A max), as in the NAS | $15-20 |
+| Wire, connectors, short USB cables | | $25 |
+
+## The ESP32 watchdog and companion (phase 2)
+
+The same board, relay and sensor as the Apache NAS watchdog, so spares are shared.
+
+| Part | Example | Price |
+|---|---|---|
+| ESP32 dev board | ESP32-DevKitC-32UE, on a protoboard | $10-15 |
+| 5 V relay module | One channel; across the computer's power-button contacts | $5 |
+| Temperature and humidity | AHT20, I2C 0x38 | $5-8 |
+| Battery gauge | INA219 or INA226 breakout, same I2C bus | $5-10 |
+| GNSS module | UART, with a ceramic patch antenna (u-blox M8/M10 class, Quectel L76K or ATGM336H), wired to the ESP32 | $10-25 |
+| OLED, 0.96" I2C | SSD1306, on the top panel | $5-8 |
+| NeoPixel | One Adafruit NeoPixel (WS2812B), on the top panel | $2-5 |
+| Push-to-talk button | On the top panel | $3 |
+| Case fans, 2 | 60-80 mm, 4-pin PWM, 5 V (or 12 V from the trigger) | $20-30 |
+| Protoboard, headers, jumper wire | | $10 |
+
+## Reticulum radios (phase 3)
+
+| Part | Example | Price |
+|---|---|---|
+| Full RNode: LilyGO T-Beam, 915 MHz | v1.1 (what the unsigned.io guide uses) or T-Beam Supreme | $35-50 |
+| 18650 cell for the T-Beam | A protected, name-brand cell | $8-12 |
+| Adafruit NeoPixel for the T-Beam | Status light | $2-5 |
+| Small OLED for the T-Beam | 0.96" SSD1306, I2C (the guide's wiring: SCL to pin 22, SDA to pin 21, RST to pin 13) | $5-8 |
+| Tactical-style 915 MHz antenna | With the right connector for the board (SMA or IPEX pigtail) | $15-30 |
+| T-Beam case | Printed, from a published T-Beam RNode design, fitted to the top panel | $10-30 |
+| Second node: Heltec LoRa32 V3, 915 MHz | Bare, reflashed from Meshtastic to RNode; the A13's own node, kept with the phone | $20-30 |
+| Antenna for the Heltec | 915 MHz, better than the stock one | $10-20 |
+| Small case for the Heltec | Printed or bought, to carry it with the phone | $5-15 |
+| Battery for the Heltec | LiPo with the board's JST connector, so it runs beside the phone | $8-12 |
+
+Never power either board's radio on without its antenna attached: it can damage the
+radio chip.
+
+## The case (phase 4)
+
+| Part | Example | Price |
+|---|---|---|
+| Apache 2800 case | Harbor Freight | $40-50 |
+| Printed parts | Lower deck mounts, fan ducts, the removable top panel, the lid screen mount, the lid stay; ASA or PETG | $30-50 |
+| Magnets or thumb screws | For lifting the top panel out | $10 |
+| M3 heat-set inserts, screws, standoffs | | $15 |
+
+## Rough totals (without the mainboard and its cooling)
+
+- Memory, storage, screen, keyboard and the rest of phase 1: about $465-845.
+- Power: about $175-275, plus a second bank if wanted.
+- Watchdog, companion and fans: about $65-95.
+- Radios: about $105-200.
+- Case: about $95-125.
+
+Already own the Heltec V3 or the T-Beam? Take them off.
+
+## Notes
+
+- **915 MHz** for every radio part in the US; 868 MHz boards are for Europe.
+- **The bank's 12 V:** most 60 W+ banks offer 5/9/12/15/20 V over USB-C PD; the trigger cable
+  has to ask for 12 V specifically.

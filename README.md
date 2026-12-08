@@ -1,17 +1,19 @@
 # backup-device
 
-A standalone, offline backup for [SATI](https://github.com/aiontrust/ai-dev-assistant): a
-handheld deck (a Raspberry Pi in a case, with a screen, keyboard, microphone, speaker and a
-battery) that keeps working when the home PC, the internet or the power is down.
+SATI's mobile home: a cyberdeck in an Apache 2800 case that runs
+[SATI](https://github.com/aiontrust/ai-dev-assistant) in full and does everything a laptop
+or PC would. When traveling, it's the only computer.
 
-It is designed here, separately, and joins SATI later. Until then it borrows SATI's API
-shapes and data format so the two can sync without conversion.
+- **Runs SATI as it is,** online (Claude) and offline (local models, SQLite, the library).
+- **A full Linux computer** with a screen in the lid, a keyboard on the top panel, and the
+  computer, battery and fans on a lower deck.
+- **Reticulum over LoRa:** the deck has its own T-Beam RNode and the A13 its own Heltec, so
+  the phone reaches SATI with no network at all; the deck bridges LoRa, Wi-Fi and Tailscale.
+- **ATAK over Reticulum:** positions and chat on a map, between the A13 and the deck, with or
+  without a network.
+- **An ESP32 watchdog:** power button, fans, temperature, battery, push to talk, status light.
 
-**What it should do with no internet**
-- Talk: an assistant that listens and speaks using a small local model.
-- Remember: memories, notes and lessons from SATI's library, carried with it.
-- Look things up: offline Wikipedia, manuals and maps.
-- Optionally reach people: text over a LoRa mesh radio (Meshtastic), no phone network needed.
+(The name `backup-device` is from the first plan, when this was a backup.)
 
 ## Where things are
 
@@ -19,7 +21,10 @@ shapes and data format so the two can sync without conversion.
 |---|---|
 | [docs/DESIGN.md](docs/DESIGN.md) | What it is, the hardware, the software stack and the phases |
 | [hardware/BOM.md](hardware/BOM.md) | Parts list with rough prices |
-| [docs/INTEGRATION.md](docs/INTEGRATION.md) | The contract with SATI: API, data and sync, for later |
+| [docs/ATAK.md](docs/ATAK.md) | Maps and positions over Reticulum |
+| [hardware/RETICULUM.md](hardware/RETICULUM.md) | Building and setting up the two LoRa radios |
+| [hardware/CHECKLIST.md](hardware/CHECKLIST.md) | What to check before first power-up |
+| [docs/INTEGRATION.md](docs/INTEGRATION.md) | SATI on the deck: what lives where, and what SATI still needs |
 | `software/` | The deck's own code (starts in phase 1) |
 
 ## Status
