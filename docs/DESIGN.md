@@ -114,8 +114,9 @@ case, the ESP32 watchdog parts and the 5 V converter.
 2. **Air gap and fans** between the lower deck's parts and the panel.
 3. **Top panel** (about 75-85 mm up, a removable printed plate): the keyboard, the T-Beam
    RNode (the deck's own node) with its OLED and NeoPixel showing, the push-to-talk button,
-   the watchdog's status OLED and light, the mic, the T-Beam's antenna and the hotspot's two
-   Wi-Fi antennas on mounts that fold flat, and the ALFA hotspot adapter underneath.
+   the watchdog's status OLED and light, the mic, the Meshtastic Heltec V4, the antennas
+   (the T-Beam's, the Heltec V4's and the hotspot's two Wi-Fi antennas) on mounts that fold
+   flat, and the ALFA hotspot adapter underneath.
 4. **Lid:** the screen.
 
 **The top panel comes out** for access to the lower deck: it rests on printed standoffs and
@@ -330,7 +331,11 @@ runs over LoRa, Wi-Fi or the internet alike. Details:
    with the A13 by Bluetooth. The A13 is a separate node with its own radio: it stays with
    the phone, not in the deck, so the phone reaches the deck over LoRa when away from it.
 
-The NAS's Heltec V4 stays on Meshtastic, as apache-nas has it; it isn't part of this network.
+**A third radio, on Meshtastic, only to see and talk to Meshtastic devices:** a Heltec V4
+(like the NAS's) on USB, on its own frequency away from Reticulum's. The iPhone's radio, the
+camp node and the Apache NAS's Heltec V4 are all Meshtastic, which RNodes can't hear. It is
+not part of SATI's network: messages don't cross between the two unless something relays
+them. See [NETMAP.md](NETMAP.md).
 
 **On the deck:**
 
@@ -360,6 +365,13 @@ addresses SATI the same way every time. That's why the deck needs the RNode on U
 side and Wi-Fi and Tailscale on the other.
 
 **What LoRa is for:** short text, status and positions (roughly 1-20 kbit/s), not voice.
+
+### Netmap: every connection on one screen
+
+An app on the deck that draws every device and link live: both LoRa networks, the hotspot
+and each A16 on it, Tailscale, SATI, the ESP32, and the Meshtastic nodes. Like MeshChat's
+Network Visualiser, but not only Reticulum. Read-only, on the deck only. Design and the full
+connections diagram: [NETMAP.md](NETMAP.md).
 
 ### Maps and positions: ATAK
 
@@ -393,6 +405,8 @@ settings only, because amateur bands don't allow encryption.
 | Data | Neon online; SQLite offline (SATI's own fallback) | |
 | Radio | `rns`, `lxmf`, `rnsd`, SATI's Reticulum service, MeshChat | On the host, beside Docker |
 | Hotspot | `hostapd` on the ALFA, NAT to the built-in card, a DHCP server (e.g. `dnsmasq`) | On the host |
+| Meshtastic | The `meshtastic` Python library, for the Heltec V4 | On the host |
+| Netmap | A collector service and its app window, every device and link on one screen | This repo, `software/netmap/`; see [NETMAP.md](NETMAP.md) |
 | Maps | ATAK-CIV on the A13; FreeTAKServer or OpenTAKServer and the CoT bridge on the deck; the deck's position from the ESP32's GNSS | See [ATAK.md](ATAK.md) |
 | Watchdog link | A small service between the ESP32 and SATI | This repo, `software/` |
 | Offline extras | Kiwix (offline Wikipedia, manuals), offline map tiles for ATAK | Later |
@@ -413,9 +427,12 @@ from its REMOTE.md, and CoT: posting the deck as a marker and reading positions 
    Wi-Fi and data off.
 4. **ATAK.** The TAK server on the deck, ATAK-CIV on the A13 over Wi-Fi first, then the CoT
    bridge over Reticulum and LoRa; the deck's position; SATI on the map.
-5. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
+5. **Netmap and Meshtastic.** Netmap for Reticulum and the hotspot first (the hotspot part
+   can start in phase 1), then Tailscale, SATI and the ESP32; then the Heltec V4 on
+   Meshtastic and its nodes.
+6. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
    mount; print, assemble, and test heat with the lid open and closed.
-6. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
+7. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
 
 ## Security
 
@@ -443,9 +460,12 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 - **The keyboard:** low profile enough for the closed lid.
 - **The screen:** an 11.6" portable monitor, or a bare panel?
 - **Top panel access:** magnets or thumb screws?
+- **Meshtastic and Reticulum:** should SATI ever relay between them (for example, answer the
+  iPhone over Meshtastic), or does Netmap only show the Meshtastic side?
 
 Decided: the deck is SATI's only computer on the road; Apache 2800, custom layered interior
 with fans; screen in the lid; keyboard and the deck's T-Beam RNode on the top panel; the A13
 a separate node with its own Heltec; ESPHome watchdog; the deck as the Reticulum bridge;
 ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment); the deck's own 5 GHz
-hotspot on an ALFA AWUS036ACM, separate from the card that joins outside Wi-Fi.
+hotspot on an ALFA AWUS036ACM, separate from the card that joins outside Wi-Fi; a Heltec V4
+on Meshtastic to see the iPhone's radio, the camp node and the NAS; Netmap to show it all.

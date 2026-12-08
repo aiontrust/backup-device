@@ -15,8 +15,10 @@ Rules:
   Ubuntu. SATI runs in Docker as its README says; the deck's own services (the ESP32 link,
   `rnsd`, SATI's Reticulum service) run on the host under systemd.
 - The ESP32 firmware is ESPHome, in `firmware/companion/`.
-- Radio is Reticulum (`rns`, `lxmf`), not Meshtastic. `rnsd` holds the T-Beam; other programs
-  connect to it. Over LoRa: chat and status only.
+- Radio is Reticulum (`rns`, `lxmf`): SATI's network. `rnsd` holds the T-Beam; other programs
+  connect to it. Over LoRa: chat and status only. A separate Heltec V4 runs Meshtastic only to
+  see and talk to Meshtastic devices (the iPhone's radio, the camp node, the NAS); it isn't
+  SATI's network.
 - The case layout is custom. Only parts are shared with `aiontrust/apache-nas`, never its
   layout. Never change the apache-nas repo from here.
 - There is no other home computer: the deck is the home base. Don't plan around a laptop or

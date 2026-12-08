@@ -56,6 +56,23 @@ Tick each one before moving on.
       ([RETICULUM.md](RETICULUM.md)).
 - [ ] **Same radio settings both ends:** frequency, bandwidth, spreading factor, coding rate.
 
+## Meshtastic radio
+
+- [ ] **Antenna on before power,** like the RNodes.
+- [ ] **Its own frequency:** Meshtastic's US default (about 906.875 MHz) or another slot,
+      never Reticulum's 915.000 MHz. With both transmitting, check the T-Beam still hears
+      the A13's Heltec cleanly; if not, move the antennas further apart.
+- [ ] **Sees the others:** the iPhone's radio, the camp node and the NAS show up in its node
+      list (`meshtastic --nodes` over USB).
+
+## Netmap
+
+- [ ] **Only on the deck:** the app answers on `127.0.0.1` and not from an A16 on the hotspot.
+- [ ] **Every link shows:** an A16 on the hotspot, the A13 over LoRa and over Tailscale, SATI,
+      the ESP32, and the Meshtastic nodes; unplug or switch off each one and watch it go amber,
+      then grey.
+- [ ] **A new device shows as new** until it's named.
+
 ## The case
 
 - [ ] **Measure every assumed dimension** before printing what depends on it: the case's

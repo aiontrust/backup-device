@@ -81,7 +81,18 @@ The same board, relay and sensor as the Apache NAS watchdog, so spares are share
 Never power either board's radio on without its antenna attached: it can damage the
 radio chip.
 
-## The case (phase 4)
+## Meshtastic radio (phase 5)
+
+Only to see and talk to Meshtastic devices (the iPhone's radio, the camp node, the Apache
+NAS); not part of SATI's Reticulum network. See [../docs/NETMAP.md](../docs/NETMAP.md).
+
+| Part | Example | Price |
+|---|---|---|
+| Heltec LoRa32 V4, 915 MHz | Like the NAS's, flashed with Meshtastic, USB to the deck, on the top panel | $20-35 (price to confirm) |
+| 915 MHz antenna for it | On a fold-flat mount, as far from the T-Beam's as the panel allows | $10-20 |
+| Small printed case or bracket | To hold it under the top panel | $5 |
+
+## The case (phase 6)
 
 | Part | Example | Price |
 |---|---|---|
@@ -96,7 +107,7 @@ radio chip.
 - Phones: $39.88 each.
 - Power: about $175-275, plus a second bank if wanted.
 - Watchdog, companion and fans: about $65-95.
-- Radios: about $105-200.
+- Radios: about $105-200, plus about $35-60 for the Meshtastic Heltec V4.
 - Case: about $95-125.
 
 Already own the Heltec V3 or the T-Beam? Take them off.

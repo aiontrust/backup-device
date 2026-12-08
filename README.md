@@ -14,6 +14,9 @@ or PC would. When traveling, it's the only computer.
 - **ATAK over Reticulum:** positions and chat on a map, between the A13 and the deck, with or
   without a network.
 - **An ESP32 watchdog:** power button, fans, temperature, battery, push to talk, status light.
+- **Netmap:** every device and link on one screen, live: both LoRa networks, the hotspot and
+  its phones, Tailscale, SATI. A Heltec V4 on Meshtastic lets the deck see the iPhone's radio,
+  the camp node and the Apache NAS too.
 
 (The name `backup-device` is from the first plan, when this was a backup.)
 
@@ -24,6 +27,7 @@ or PC would. When traveling, it's the only computer.
 | [docs/DESIGN.md](docs/DESIGN.md) | What it is, the hardware, the software stack and the phases |
 | [hardware/BOM.md](hardware/BOM.md) | Parts list with rough prices |
 | [docs/ATAK.md](docs/ATAK.md) | Maps and positions over Reticulum |
+| [docs/NETMAP.md](docs/NETMAP.md) | The network map app and every connection around the deck |
 | [hardware/RETICULUM.md](hardware/RETICULUM.md) | Building and setting up the two LoRa radios |
 | [hardware/CHECKLIST.md](hardware/CHECKLIST.md) | What to check before first power-up |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | SATI on the deck: what lives where, and what SATI still needs |
