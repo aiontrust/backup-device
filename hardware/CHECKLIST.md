@@ -24,6 +24,17 @@ Tick each one before moving on.
 - [ ] **A model under load for 20 minutes,** and watch whether the CPU slows down from heat.
       Note tokens per second, watts and temperatures.
 
+## The hotspot
+
+- [ ] **Check the ALFA can run a hotspot** before relying on it: `iw list` shows `AP` under
+      "Supported interface modes" for its interface.
+- [ ] **NetworkManager leaves it alone:** the ALFA listed in `unmanaged-devices`; the
+      built-in card still joins networks.
+- [ ] **5 GHz on a non-DFS channel** (36-48 or 149-165), WPA2/WPA3, then an A16 joins and opens
+      SATI's HUD with the deck's internet off.
+- [ ] **With outside Wi-Fi on the built-in card,** the A16 on the hotspot reaches the internet
+      through the deck; turn the outside Wi-Fi off and the A16 still reaches SATI.
+
 ## The watchdog
 
 - [ ] **Find the computer's power-button contacts** (on the board, or the button's cable).

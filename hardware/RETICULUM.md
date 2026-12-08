@@ -79,7 +79,8 @@ deck's `~/.reticulum/config`:
     txpower = 17
 
   [[Wi-Fi]]
-    type = AutoInterface      # finds other Reticulum devices on the same network by itself
+    type = AutoInterface      # finds other Reticulum devices on the same network by itself,
+                              # including phones on the deck's own hotspot
 
   [[Tailnet]]
     type = TCPServerInterface
@@ -92,7 +93,7 @@ The A13 reaches the deck three ways, and Sideband uses whichever is up:
 - **LoRa:** Sideband's RNode interface on the paired Heltec, with **the same radio settings**
   as the T-Beam (frequency, bandwidth, spreading factor, coding rate), or they won't hear
   each other.
-- **Wi-Fi:** on the same network, found automatically.
+- **Wi-Fi:** on the deck's own hotspot (or any shared network), found automatically.
 - **Mobile data:** a TCP interface to the deck's Tailscale address, port 4242.
 
 Notes:
