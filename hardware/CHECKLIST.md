@@ -1,0 +1,64 @@
+# Before first power-up
+
+Tick each one before moving on.
+
+## Power
+
+- [ ] **The computer's charger and bank:** both deliver the wattage the board asks for (check
+      with a USB-C power meter).
+- [ ] **Meter the 12 V trigger** from the bank's second port: a fixed 12 V (not 9, 15 or 20),
+      correct polarity, before anything is connected.
+- [ ] **Fuse in** on the 12 V side before the first connection.
+- [ ] **Set and meter the 5 V converter** with nothing on it, then with a load.
+- [ ] **One common ground:** the 12 V side, the converter, the ESP32, the relay, the fans.
+- [ ] **The bank with only the watchdog running:** does it stay on, or switch itself off at
+      low draw?
+- [ ] **USB-C 5 V pigtails:** 5.1 kΩ on CC1 and CC2 to ground; polarity metered.
+
+## The computer
+
+- [ ] **Bench-test the computer outside the case:** boots, the memory, NVMe and Wi-Fi card
+      are seen, Linux installs, the lid screen works over its one cable.
+- [ ] **SATI runs:** `docker compose up --build`, the HUD at localhost:3000, a chat with
+      Claude and one with the local model.
+- [ ] **A model under load for 20 minutes,** and watch whether the CPU slows down from heat.
+      Note tokens per second, watts and temperatures.
+
+## The watchdog
+
+- [ ] **Find the computer's power-button contacts** (on the board, or the button's cable).
+- [ ] **Short them by hand first:** a short press should power on, about 5 s should force
+      off. Only then wire the relay's COM/NO across them.
+- [ ] **Flash and test the ESP32 with the computer unplugged:** AHT20 reads, relay clicks,
+      fans speed up and slow down, button, OLED, NeoPixel, battery gauge.
+- [ ] **GNSS fix:** outdoors or by a window, the module gets a 3D fix and the time; check
+      the module's UART voltage (3.3 V logic) before wiring it to the ESP32. Then again
+      under the printed top panel with the lid open.
+- [ ] **Check whether the relay fires at boot** (active-low modules do) and invert the output
+      in the firmware if so.
+
+## Radios
+
+- [ ] **Antenna on before power,** every time, on both RNodes. A LoRa radio powered without
+      its antenna can be destroyed.
+- [ ] **Flash both stock** and test on the desk before any custom build
+      ([RETICULUM.md](RETICULUM.md)).
+- [ ] **Same radio settings both ends:** frequency, bandwidth, spreading factor, coding rate.
+
+## The case
+
+- [ ] **Measure every assumed dimension** before printing what depends on it: the case's
+      inside, the computer's outline, cooler and ports, the screen's outline and thickness, the
+      keyboard, the T-Beam's connector positions.
+- [ ] **Print in ASA or PETG,** never PLA.
+- [ ] **Test-fit each printed part** with the real board before fixing anything.
+- [ ] **Measure the lid** before choosing the screen: inside length and width, depth above
+      the base rim, corner radius, the gasket's width, the hinge side. The design assumes
+      about 281 × 208 mm of flat area and 31 mm of depth.
+- [ ] **Hang the screen mount open** for a day, with the screen's weight on it, before
+      trusting it.
+- [ ] **Open and close the lid 20 times** with the screen cables in: no pinching, no strain
+      on the connectors.
+- [ ] **Lid-close test:** with the screen in the lid, the keyboard in the base and the
+      antenna stowed, the lid closes with clearance; nothing presses on the screen.
+- [ ] **Heavy use with the lid open;** closed is for light use only.
