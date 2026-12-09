@@ -331,11 +331,10 @@ runs over LoRa, Wi-Fi or the internet alike. Details:
    with the A13 by Bluetooth. The A13 is a separate node with its own radio: it stays with
    the phone, not in the deck, so the phone reaches the deck over LoRa when away from it.
 
-**A third radio, on Meshtastic, only to see and talk to Meshtastic devices:** a Heltec V4
-(like the NAS's) on USB, on its own frequency away from Reticulum's. The iPhone's radio, the
-camp node and the Apache NAS's Heltec V4 are all Meshtastic, which RNodes can't hear. It is
-not part of SATI's network: messages don't cross between the two unless something relays
-them. See [NETMAP.md](NETMAP.md).
+**A third radio, on Meshtastic:** a Heltec V4 (like the NAS's) on USB, on its own frequency
+away from Reticulum's. The iPhone's radio, the camp node and the Apache NAS's Heltec V4 are
+all Meshtastic, which RNodes can't hear. With it, the deck sees them on Netmap and SATI
+answers and passes messages for them (below).
 
 **On the deck:**
 
@@ -365,6 +364,52 @@ addresses SATI the same way every time. That's why the deck needs the RNode on U
 side and Wi-Fi and Tailscale on the other.
 
 **What LoRa is for:** short text, status and positions (roughly 1-20 kbit/s), not voice.
+
+### SATI on Meshtastic: answering and passing messages across
+
+Reticulum and Meshtastic can't hear each other, so SATI is the go-between. Reticulum stays
+SATI's main network; Meshtastic is the second door, for the iPhone, the camp node and the
+NAS.
+
+**SATI answers on Meshtastic.** Send SATI a direct message from the iPhone (through its
+Meshtastic radio) and SATI answers from whichever model is active, the same as over
+Reticulum: chat and status only, approved devices only.
+
+**SATI passes messages across.** Start a message with who it's for and SATI carries it to
+the other network:
+
+```
+iPhone ─BLE─ its radio ~~ Meshtastic ~~ Heltec V4 ─USB─ deck
+   "to A13: back at camp by 6"
+        ─▶ SATI ─▶ its Reticulum service ─▶ rnsd ─▶ T-Beam ~~ LoRa ~~ Heltec V3 ─BLE─ A13
+                                                  (or Wi-Fi, or Tailscale)
+   A13 answers "to iPhone: ok" and it comes back the same way
+```
+
+- The message arrives marked with who sent it ("from iPhone: back at camp by 6").
+- Only between approved devices on both sides, named in the deck's names file (the same one
+  Netmap uses), so "to A13" and "to camp" mean something.
+- **Direct messages only.** SATI never answers on, or copies, a shared Meshtastic channel,
+  and never bridges whole channels to Reticulum: anything on a channel can be read by anyone
+  with its key, and the airtime would swamp LoRa.
+- **Short.** A Meshtastic text holds about 200 characters, so SATI keeps replies short and
+  splits a longer one into a few parts at most.
+- Positions don't cross automatically. Later, maybe: the iPhone's position on the ATAK map.
+
+**How it's wired:**
+
+- **The deck's Meshtastic link** holds the Heltec V4's USB port, the way `rnsd` holds the
+  T-Beam, since only one program can hold a serial port. SATI and Netmap both connect to it.
+  A small deck service in this repo (`software/meshlink/`), using the `meshtastic` Python
+  library.
+- **SATI's Meshtastic side** sits beside its Reticulum service and shares its approved list,
+  replies and the passing-across rule. It's SATI's code, in ai-dev-assistant, since it would
+  help SATI on any computer with a Meshtastic radio.
+
+**Privacy:** Meshtastic's direct messages are encrypted to the receiving node (firmware 2.5
+and newer; to confirm when the radios are flashed). Passing a message across, the deck reads
+it and sends it on encrypted the other side's way: the deck sees the text, which is fine as
+it's yours, but nobody along the way does.
 
 ### Netmap: every connection on one screen
 
@@ -405,7 +450,7 @@ settings only, because amateur bands don't allow encryption.
 | Data | Neon online; SQLite offline (SATI's own fallback) | |
 | Radio | `rns`, `lxmf`, `rnsd`, SATI's Reticulum service, MeshChat | On the host, beside Docker |
 | Hotspot | `hostapd` on the ALFA, NAT to the built-in card, a DHCP server (e.g. `dnsmasq`) | On the host |
-| Meshtastic | The `meshtastic` Python library, for the Heltec V4 | On the host |
+| Meshtastic | The deck's Meshtastic link (the `meshtastic` Python library) holding the Heltec V4; SATI's Meshtastic side | On the host; the link in this repo, `software/meshlink/` |
 | Netmap | A collector service and its app window, every device and link on one screen | This repo, `software/netmap/`; see [NETMAP.md](NETMAP.md) |
 | Maps | ATAK-CIV on the A13; FreeTAKServer or OpenTAKServer and the CoT bridge on the deck; the deck's position from the ESP32's GNSS | See [ATAK.md](ATAK.md) |
 | Watchdog link | A small service between the ESP32 and SATI | This repo, `software/` |
@@ -429,7 +474,8 @@ from its REMOTE.md, and CoT: posting the deck as a marker and reading positions 
    bridge over Reticulum and LoRa; the deck's position; SATI on the map.
 5. **Netmap and Meshtastic.** Netmap for Reticulum and the hotspot first (the hotspot part
    can start in phase 1), then Tailscale, SATI and the ESP32; then the Heltec V4 on
-   Meshtastic and its nodes.
+   Meshtastic and its nodes, SATI answering the iPhone over Meshtastic, and passing messages
+   between the iPhone and the A13.
 6. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
    mount; print, assemble, and test heat with the lid open and closed.
 7. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
@@ -449,6 +495,8 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
   Bluetooth is on only for a Bluetooth keyboard.
 - Over Reticulum, SATI answers only approved identities, chat only; bridging passes others'
   traffic only as encrypted packets it can't read.
+- Over Meshtastic, SATI answers and passes on only direct messages from approved nodes; never
+  a shared channel.
 - Positions are sensitive: the TAK server is never reachable from the internet, only by
   approved devices on the deck, the tailnet or Reticulum.
 
@@ -460,12 +508,11 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 - **The keyboard:** low profile enough for the closed lid.
 - **The screen:** an 11.6" portable monitor, or a bare panel?
 - **Top panel access:** magnets or thumb screws?
-- **Meshtastic and Reticulum:** should SATI ever relay between them (for example, answer the
-  iPhone over Meshtastic), or does Netmap only show the Meshtastic side?
 
 Decided: the deck is SATI's only computer on the road; Apache 2800, custom layered interior
 with fans; screen in the lid; keyboard and the deck's T-Beam RNode on the top panel; the A13
 a separate node with its own Heltec; ESPHome watchdog; the deck as the Reticulum bridge;
 ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment); the deck's own 5 GHz
 hotspot on an ALFA AWUS036ACM, separate from the card that joins outside Wi-Fi; a Heltec V4
-on Meshtastic to see the iPhone's radio, the camp node and the NAS; Netmap to show it all.
+on Meshtastic to see the iPhone's radio, the camp node and the NAS, with SATI answering them
+and passing messages between Meshtastic and Reticulum; Netmap to show it all.

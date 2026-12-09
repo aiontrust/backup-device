@@ -17,6 +17,8 @@ or PC would. When traveling, it's the only computer.
 - **Netmap:** every device and link on one screen, live: both LoRa networks, the hotspot and
   its phones, Tailscale, SATI. A Heltec V4 on Meshtastic lets the deck see the iPhone's radio,
   the camp node and the Apache NAS too.
+- **SATI on Meshtastic:** SATI answers the iPhone over Meshtastic and passes messages between
+  it and the A13 on Reticulum.
 
 (The name `backup-device` is from the first plan, when this was a backup.)
 

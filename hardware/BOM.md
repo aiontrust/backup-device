@@ -83,8 +83,8 @@ radio chip.
 
 ## Meshtastic radio (phase 5)
 
-Only to see and talk to Meshtastic devices (the iPhone's radio, the camp node, the Apache
-NAS); not part of SATI's Reticulum network. See [../docs/NETMAP.md](../docs/NETMAP.md).
+So the deck can see the Meshtastic devices (the iPhone's radio, the camp node, the Apache
+NAS) and SATI can answer them and pass messages to and from Reticulum. See [../docs/NETMAP.md](../docs/NETMAP.md).
 
 | Part | Example | Price |
 |---|---|---|

@@ -64,6 +64,9 @@ Tick each one before moving on.
       the A13's Heltec cleanly; if not, move the antennas further apart.
 - [ ] **Sees the others:** the iPhone's radio, the camp node and the NAS show up in its node
       list (`meshtastic --nodes` over USB).
+- [ ] **SATI answers and passes on:** a direct message from the iPhone gets SATI's answer;
+      "to A13: test" reaches the A13 marked "from iPhone"; a message on the shared channel
+      gets nothing.
 
 ## Netmap
 

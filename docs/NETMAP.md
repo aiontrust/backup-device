@@ -60,7 +60,7 @@ battery, temperature and GNSS fix from the ESP32.
 
 Reticulum (RNode firmware) and Meshtastic are different languages on the same band. The
 T-Beam and the A13's Heltec can't hear Meshtastic devices at all, so the deck gets one more
-radio running Meshtastic, only to see and talk to them:
+radio running Meshtastic, to see and talk to them:
 
 - **A Heltec V4**, like the NAS's, flashed with Meshtastic, USB to the deck, on the top panel
   with its own 915 MHz antenna.
@@ -70,10 +70,10 @@ radio running Meshtastic, only to see and talk to them:
 - **The iPhone** isn't a LoRa radio itself: it shows up through the Meshtastic radio it's
   paired with over Bluetooth.
 
-**Messages don't cross between the two.** A Meshtastic text doesn't reach Reticulum, and the
-other way round, unless something relays it. Netmap only shows the Meshtastic side. Whether
-SATI should relay between them (for example, answer the iPhone over Meshtastic) is an open
-question; Reticulum stays SATI's network.
+**SATI is the go-between.** The two networks can't hear each other, so SATI answers the
+iPhone over Meshtastic and passes messages between it and the A13 ("to A13: …"). Netmap shows
+both sides and draws SATI as the link between them. The plan is in DESIGN, "SATI on
+Meshtastic".
 
 ## How it's built
 
@@ -97,14 +97,13 @@ later.)
 | Reticulum | Interfaces and their state, the path table (who, how many hops, through which interface), announces with LXMF names, LoRa RSSI and SNR | Connects to `rnsd` as a client, like `rnstatus` and `rnpath` do |
 | Hotspot | Each phone on it, its signal, how long connected; its IP and name | `iw dev <ALFA> station dump`, and the DHCP leases from `dnsmasq` |
 | Tailscale | Devices on the tailnet, online or not, direct or relayed | `tailscale status --json` |
-| Meshtastic | Every node the Heltec V4 has heard: name, SNR, hops away, last heard, battery, position | The `meshtastic` Python library over USB (its node list) |
+| Meshtastic | Every node the Heltec V4 has heard: name, SNR, hops away, last heard, battery, position | The deck's Meshtastic link (its node list) |
 | SATI | Healthy or not, the active model | SATI's health endpoint on the deck |
 | TAK server | Which ATAK phones are connected | The TAK server's client list |
 | ESP32 | Battery, temperature, GNSS fix | The watchdog service on the deck |
 
-Only one program can hold a serial port, so the collector doesn't open the T-Beam (that's
-`rnsd`'s) and, if anything else ever needs the Meshtastic radio, the two share it through
-the Meshtastic TCP interface or one passes data to the other.
+Only one program can hold a serial port, so the collector opens neither radio: the T-Beam is
+`rnsd`'s and the Heltec V4 is the Meshtastic link's. It asks them.
 
 **Names.** Radios and phones report numbers (MAC addresses, Reticulum hashes, Meshtastic
 IDs). A small file on the deck gives them names: "A13", "A16-1", "iPhone's radio",
@@ -117,7 +116,7 @@ stranger on the hotspot easy to spot.
 - The app listens only on `127.0.0.1`: not on the hotspot, not on the tailnet. Showing it on
   a phone later would go through SATI's device gate.
 - It shows positions, so it's as sensitive as the TAK server.
-- Read-only: Netmap watches the network, it doesn't run it.
+- Read-only: Netmap watches the network, it doesn't run it. Sending is SATI's job.
 
 ## Order of work
 
