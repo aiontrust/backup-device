@@ -9,9 +9,16 @@ or PC would. When traveling, it's the only computer.
   computer, battery and fans on a lower deck.
 - **Reticulum over LoRa:** the deck has its own T-Beam RNode and the A13 its own Heltec, so
   the phone reaches SATI with no network at all; the deck bridges LoRa, Wi-Fi and Tailscale.
+- **Its own Wi-Fi:** a 5 GHz hotspot on a dedicated ALFA adapter, so phones reach SATI with no
+  outside network; the built-in card joins hotel or café Wi-Fi when there is one.
 - **ATAK over Reticulum:** positions and chat on a map, between the A13 and the deck, with or
   without a network.
 - **An ESP32 watchdog:** power button, fans, temperature, battery, push to talk, status light.
+- **Netmap:** every device and link on one screen, live: both LoRa networks, the hotspot and
+  its phones, Tailscale, SATI. A Heltec V4 on Meshtastic lets the deck see the iPhone's radio,
+  the camp node and the Apache NAS too.
+- **SATI on Meshtastic:** SATI answers the iPhone over Meshtastic and passes messages between
+  it and the A13 on Reticulum.
 
 (The name `backup-device` is from the first plan, when this was a backup.)
 
@@ -22,6 +29,7 @@ or PC would. When traveling, it's the only computer.
 | [docs/DESIGN.md](docs/DESIGN.md) | What it is, the hardware, the software stack and the phases |
 | [hardware/BOM.md](hardware/BOM.md) | Parts list with rough prices |
 | [docs/ATAK.md](docs/ATAK.md) | Maps and positions over Reticulum |
+| [docs/NETMAP.md](docs/NETMAP.md) | The network map app and every connection around the deck |
 | [hardware/RETICULUM.md](hardware/RETICULUM.md) | Building and setting up the two LoRa radios |
 | [hardware/CHECKLIST.md](hardware/CHECKLIST.md) | What to check before first power-up |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | SATI on the deck: what lives where, and what SATI still needs |

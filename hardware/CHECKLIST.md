@@ -24,6 +24,17 @@ Tick each one before moving on.
 - [ ] **A model under load for 20 minutes,** and watch whether the CPU slows down from heat.
       Note tokens per second, watts and temperatures.
 
+## The hotspot
+
+- [ ] **Check the ALFA can run a hotspot** before relying on it: `iw list` shows `AP` under
+      "Supported interface modes" for its interface.
+- [ ] **NetworkManager leaves it alone:** the ALFA listed in `unmanaged-devices`; the
+      built-in card still joins networks.
+- [ ] **5 GHz on a non-DFS channel** (36-48 or 149-165), WPA2/WPA3, then an A16 joins and opens
+      SATI's HUD with the deck's internet off.
+- [ ] **With outside Wi-Fi on the built-in card,** the A16 on the hotspot reaches the internet
+      through the deck; turn the outside Wi-Fi off and the A16 still reaches SATI.
+
 ## The watchdog
 
 - [ ] **Find the computer's power-button contacts** (on the board, or the button's cable).
@@ -44,6 +55,26 @@ Tick each one before moving on.
 - [ ] **Flash both stock** and test on the desk before any custom build
       ([RETICULUM.md](RETICULUM.md)).
 - [ ] **Same radio settings both ends:** frequency, bandwidth, spreading factor, coding rate.
+
+## Meshtastic radio
+
+- [ ] **Antenna on before power,** like the RNodes.
+- [ ] **Its own frequency:** Meshtastic's US default (about 906.875 MHz) or another slot,
+      never Reticulum's 915.000 MHz. With both transmitting, check the T-Beam still hears
+      the A13's Heltec cleanly; if not, move the antennas further apart.
+- [ ] **Sees the others:** the iPhone's radio, the camp node and the NAS show up in its node
+      list (`meshtastic --nodes` over USB).
+- [ ] **SATI answers and passes on:** a direct message from the iPhone gets SATI's answer;
+      "to A13: test" reaches the A13 marked "from iPhone"; a message on the shared channel
+      gets nothing.
+
+## Netmap
+
+- [ ] **Only on the deck:** the app answers on `127.0.0.1` and not from an A16 on the hotspot.
+- [ ] **Every link shows:** an A16 on the hotspot, the A13 over LoRa and over Tailscale, SATI,
+      the ESP32, and the Meshtastic nodes; unplug or switch off each one and watch it go amber,
+      then grey.
+- [ ] **A new device shows as new** until it's named.
 
 ## The case
 

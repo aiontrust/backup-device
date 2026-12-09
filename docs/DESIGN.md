@@ -41,7 +41,8 @@ backup.)
  │              ESP32 watchdog · USB hub · speaker · fans                            │
  └──────────────────────────────────────────────────────────────────────────────────┘
       T-Beam ── LoRa ──▶ Heltec V3 RNode (the A13's own) ── Bluetooth ──▶ A13 (Sideband)
-      Wi-Fi, Tailscale ──────────────────────────────────────────────────────────────▶ A13, anywhere
+      ALFA hotspot (the deck's own Wi-Fi) ───────────────────────────────────────────▶ A13, A16s nearby
+      Tailscale over outside Wi-Fi ─────────────────────────────────────────────────▶ phones anywhere
 ```
 
 ## The computer (to choose)
@@ -112,8 +113,10 @@ case, the ESP32 watchdog parts and the 5 V converter.
    low and toward the hinge side, so the open case doesn't tip back.
 2. **Air gap and fans** between the lower deck's parts and the panel.
 3. **Top panel** (about 75-85 mm up, a removable printed plate): the keyboard, the T-Beam
-   RNode (the deck's own node) with its OLED and NeoPixel showing, the push-to-talk button, the watchdog's status OLED and light, the mic,
-   and the T-Beam's antenna on a mount that folds flat.
+   RNode (the deck's own node) with its OLED and NeoPixel showing, the push-to-talk button,
+   the watchdog's status OLED and light, the mic, the Meshtastic Heltec V4, the antennas
+   (the T-Beam's, the Heltec V4's and the hotspot's two Wi-Fi antennas) on mounts that fold
+   flat, and the ALFA hotspot adapter underneath.
 4. **Lid:** the screen.
 
 **The top panel comes out** for access to the lower deck: it rests on printed standoffs and
@@ -252,10 +255,64 @@ battery's second port ── USB-C PD trigger, 12 V ── fuse ── 5 V conve
 | Fans (2) | 1-2 W | 4 W |
 | USB hub, keyboard, mic, speaker | 1-2 W | 3 W |
 | T-Beam, ESP32, sensors, OLEDs | 1 W | 3 W |
-| **Total** | **about 15-26 W** | **about 78 W** |
+| ALFA hotspot | 1 W | 2 W |
+| **Total** | **about 16-27 W** | **about 80 W** |
 
 About 4-6 hours of light use on a 99 Wh bank; much less with a model working hard. Heavy
 model work is best plugged in.
+
+## Wi-Fi: the deck's own network
+
+The deck has to be self-sufficient, so it **makes its own Wi-Fi network** and doesn't wait for
+someone else's. Phones (the A13, and Wi-Fi-only Galaxy A16s for testing) join it and reach
+SATI, Reticulum and ATAK with no internet at all.
+
+**Two radios, one job each:**
+
+| Job | Radio | Why |
+|---|---|---|
+| **The deck's hotspot** (access point) | **ALFA AWUS036ACM** (MediaTek MT7612U), USB, two 5 dBi antennas on RP-SMA | The standard pick for a Linux 5 GHz hotspot in morrownr's USB-WiFi guide ("excellent for 5 GHz AP mode", "very solid, stable"); its driver has been in Linux for years; about 2 W (400 mA at most). 2.4 and 5 GHz, Wi-Fi 5: enough for phones. |
+| **Joining outside Wi-Fi** (hotel, café) for internet | The computer's own built-in card | Joining a network is what every card does well. |
+
+- **Why two:** one radio can run a hotspot and join a network at the same time only on the
+  outside network's channel, so when that network changes channel or drops, the hotspot
+  drops too. With its own radio, the deck's network never depends on anything outside.
+- **When outside Wi-Fi is there,** the deck shares its internet with the phones (NAT from the
+  built-in card to the hotspot), and Tailscale and Claude work as at home. **When it isn't,**
+  everything on the deck still works over the hotspot.
+- **Settings:** 5 GHz on a non-DFS channel (36-48 or 149-165 in the US), WPA2/WPA3, a 2.4 GHz
+  fallback for devices that need it. `hostapd` runs the hotspot; NetworkManager is told to
+  leave the ALFA alone (`unmanaged-devices=interface-name:<the ALFA's name>`) and keeps
+  managing the built-in card.
+- **Reticulum** finds the phones on the hotspot by itself (its AutoInterface), so Sideband on
+  any phone on the deck's network reaches SATI with no setup.
+- **Antennas:** the ALFA's two antennas mount on the top panel next to the T-Beam's, upright
+  when in use; the adapter sits under the panel on a short USB cable.
+
+**Not for the hotspot:**
+
+- **Intel cards** (AX200, AX210, BE200): from what's widely reported, Linux lets them run a
+  hotspot on 2.4 GHz only, not 5 GHz. Not confirmed from morrownr's pages, which don't cover
+  Intel. Fine for joining networks.
+- **Realtek Wi-Fi 6 and 7 USB adapters:** morrownr's guide says to avoid them.
+- **6 GHz (Wi-Fi 6E/7) hotspots:** blocked in the US for USB adapters by Linux's regulatory
+  rules, so Wi-Fi 6E/7 gains nothing for the hotspot.
+- **Second choice:** the Netgear Nighthawk A9000 (MediaTek MT7925, Wi-Fi 7). Despite "Windows
+  only" on the box, morrownr lists it working on Linux with hotspot mode and hotspot plus
+  client on one channel, but it needs a recent kernel (6.12 with a backported fix, or 6.18+)
+  and costs about $85.
+
+### The phones
+
+Wi-Fi-only phones, no carrier service:
+
+- **The A13:** the handheld, with its own Heltec RNode for LoRa (see Radio).
+- **Galaxy A16 5G** (Straight Talk, $39.88), one or several for testing, on Wi-Fi only. Each
+  runs Sideband, ATAK-CIV and SATI's HUD in the browser. The A16 has its own GPS; without a
+  SIM, its first fix after a while off can take a few minutes outdoors.
+- **Each phone has its own identity:** a SATI device key (`devices add <name>`) and a
+  Reticulum identity on SATI's approved list, so a lost phone is cut off with
+  `devices revoke` without touching the others.
 
 ## Radio: Reticulum over LoRa
 
@@ -274,7 +331,10 @@ runs over LoRa, Wi-Fi or the internet alike. Details:
    with the A13 by Bluetooth. The A13 is a separate node with its own radio: it stays with
    the phone, not in the deck, so the phone reaches the deck over LoRa when away from it.
 
-The NAS's Heltec V4 stays on Meshtastic, as apache-nas has it; it isn't part of this network.
+**A third radio, on Meshtastic:** a Heltec V4 (like the NAS's) on USB, on its own frequency
+away from Reticulum's. The iPhone's radio, the camp node and the Apache NAS's Heltec V4 are
+all Meshtastic, which RNodes can't hear. With it, the deck sees them on Netmap and SATI
+answers and passes messages for them (below).
 
 **On the deck:**
 
@@ -304,6 +364,59 @@ addresses SATI the same way every time. That's why the deck needs the RNode on U
 side and Wi-Fi and Tailscale on the other.
 
 **What LoRa is for:** short text, status and positions (roughly 1-20 kbit/s), not voice.
+
+### SATI on Meshtastic: answering and passing messages across
+
+Reticulum and Meshtastic can't hear each other, so SATI is the go-between. Reticulum stays
+SATI's main network; Meshtastic is the second door, for the iPhone, the camp node and the
+NAS.
+
+**SATI answers on Meshtastic.** Send SATI a direct message from the iPhone (through its
+Meshtastic radio) and SATI answers from whichever model is active, the same as over
+Reticulum: chat and status only, approved devices only.
+
+**SATI passes messages across.** Start a message with who it's for and SATI carries it to
+the other network:
+
+```
+iPhone ─BLE─ its radio ~~ Meshtastic ~~ Heltec V4 ─USB─ deck
+   "to A13: back at camp by 6"
+        ─▶ SATI ─▶ its Reticulum service ─▶ rnsd ─▶ T-Beam ~~ LoRa ~~ Heltec V3 ─BLE─ A13
+                                                  (or Wi-Fi, or Tailscale)
+   A13 answers "to iPhone: ok" and it comes back the same way
+```
+
+- The message arrives marked with who sent it ("from iPhone: back at camp by 6").
+- Only between approved devices on both sides, named in the deck's names file (the same one
+  Netmap uses), so "to A13" and "to camp" mean something.
+- **Direct messages only.** SATI never answers on, or copies, a shared Meshtastic channel,
+  and never bridges whole channels to Reticulum: anything on a channel can be read by anyone
+  with its key, and the airtime would swamp LoRa.
+- **Short.** A Meshtastic text holds about 200 characters, so SATI keeps replies short and
+  splits a longer one into a few parts at most.
+- Positions don't cross automatically. Later, maybe: the iPhone's position on the ATAK map.
+
+**How it's wired:**
+
+- **The deck's Meshtastic link** holds the Heltec V4's USB port, the way `rnsd` holds the
+  T-Beam, since only one program can hold a serial port. SATI and Netmap both connect to it.
+  A small deck service in this repo (`software/meshlink/`), using the `meshtastic` Python
+  library.
+- **SATI's Meshtastic side** sits beside its Reticulum service and shares its approved list,
+  replies and the passing-across rule. It's SATI's code, in ai-dev-assistant, since it would
+  help SATI on any computer with a Meshtastic radio.
+
+**Privacy:** Meshtastic's direct messages are encrypted to the receiving node (firmware 2.5
+and newer; to confirm when the radios are flashed). Passing a message across, the deck reads
+it and sends it on encrypted the other side's way: the deck sees the text, which is fine as
+it's yours, but nobody along the way does.
+
+### Netmap: every connection on one screen
+
+An app on the deck that draws every device and link live: both LoRa networks, the hotspot
+and each A16 on it, Tailscale, SATI, the ESP32, and the Meshtastic nodes. Like MeshChat's
+Network Visualiser, but not only Reticulum. Read-only, on the deck only. Design and the full
+connections diagram: [NETMAP.md](NETMAP.md).
 
 ### Maps and positions: ATAK
 
@@ -336,6 +449,9 @@ settings only, because amateur bands don't allow encryption.
 | Local models | LM Studio (SATI's offline default) or Ollama, on the host with GPU acceleration | Plus nomic-embed-text for the library |
 | Data | Neon online; SQLite offline (SATI's own fallback) | |
 | Radio | `rns`, `lxmf`, `rnsd`, SATI's Reticulum service, MeshChat | On the host, beside Docker |
+| Hotspot | `hostapd` on the ALFA, NAT to the built-in card, a DHCP server (e.g. `dnsmasq`) | On the host |
+| Meshtastic | The deck's Meshtastic link (the `meshtastic` Python library) holding the Heltec V4; SATI's Meshtastic side | On the host; the link in this repo, `software/meshlink/` |
+| Netmap | A collector service and its app window, every device and link on one screen | This repo, `software/netmap/`; see [NETMAP.md](NETMAP.md) |
 | Maps | ATAK-CIV on the A13; FreeTAKServer or OpenTAKServer and the CoT bridge on the deck; the deck's position from the ESP32's GNSS | See [ATAK.md](ATAK.md) |
 | Watchdog link | A small service between the ESP32 and SATI | This repo, `software/` |
 | Offline extras | Kiwix (offline Wikipedia, manuals), offline map tiles for ATAK | Later |
@@ -347,7 +463,7 @@ from its REMOTE.md, and CoT: posting the deck as a marker and reading positions 
 ## Phases
 
 1. **The computer on the bench.** Board, memory, NVMe, Wi-Fi, a screen; Linux, Docker and
-   SATI running; LM Studio with a 7-14B model. Measure tokens per second, watts and
+   SATI running; the ALFA hotspot with an A16 reaching the HUD over it; LM Studio with a 7-14B model. Measure tokens per second, watts and
    temperatures.
 2. **Power and the watchdog.** Battery, 5 V rail, ESP32 with relay, fans, sensors, GNSS,
    push to talk, light and OLED.
@@ -356,9 +472,13 @@ from its REMOTE.md, and CoT: posting the deck as a marker and reading positions 
    Wi-Fi and data off.
 4. **ATAK.** The TAK server on the deck, ATAK-CIV on the A13 over Wi-Fi first, then the CoT
    bridge over Reticulum and LoRa; the deck's position; SATI on the map.
-5. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
+5. **Netmap and Meshtastic.** Netmap for Reticulum and the hotspot first (the hotspot part
+   can start in phase 1), then Tailscale, SATI and the ESP32; then the Heltec V4 on
+   Meshtastic and its nodes, SATI answering the iPhone over Meshtastic, and passing messages
+   between the iPhone and the A13.
+6. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
    mount; print, assemble, and test heat with the lid open and closed.
-6. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
+7. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
 
 ## Security
 
@@ -370,9 +490,13 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
   and revoke its Tailscale node.
 - SATI's own rules still hold: its device gate, `docker-guard`, and the terminal and code
   running only on the deck itself.
-- Wi-Fi and Bluetooth on only when bridging, online, or for a Bluetooth keyboard.
+- The hotspot uses WPA2/WPA3 with a strong passphrase; SATI's device gate still asks every
+  phone for its device key. The built-in card joins outside networks only when wanted, and
+  Bluetooth is on only for a Bluetooth keyboard.
 - Over Reticulum, SATI answers only approved identities, chat only; bridging passes others'
   traffic only as encrypted packets it can't read.
+- Over Meshtastic, SATI answers and passes on only direct messages from approved nodes; never
+  a shared channel.
 - Positions are sensitive: the TAK server is never reachable from the internet, only by
   approved devices on the deck, the tailnet or Reticulum.
 
@@ -388,4 +512,7 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 Decided: the deck is SATI's only computer on the road; Apache 2800, custom layered interior
 with fans; screen in the lid; keyboard and the deck's T-Beam RNode on the top panel; the A13
 a separate node with its own Heltec; ESPHome watchdog; the deck as the Reticulum bridge;
-ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment).
+ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment); the deck's own 5 GHz
+hotspot on an ALFA AWUS036ACM, separate from the card that joins outside Wi-Fi; a Heltec V4
+on Meshtastic to see the iPhone's radio, the camp node and the NAS, with SATI answering them
+and passing messages between Meshtastic and Reticulum; Netmap to show it all.

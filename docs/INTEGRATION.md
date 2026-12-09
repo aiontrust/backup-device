@@ -12,7 +12,7 @@ with SATI on another computer.)
 
 | | Lives in | What |
 |---|---|---|
-| SATI | ai-dev-assistant | The backend, the HUD, Docker setup, models, memory, the library, voice, tools; its Reticulum service (planned in its REMOTE.md) |
+| SATI | ai-dev-assistant | The backend, the HUD, Docker setup, models, memory, the library, voice, tools; its Reticulum service (planned in its REMOTE.md); its Meshtastic side |
 | The deck | this repo | The hardware and case; the OS setup script; the ESP32 firmware; the small service between the ESP32 and SATI; radio configs; anything only the deck needs |
 
 Rule: if a change would help SATI on any computer, it goes in ai-dev-assistant. If only the
@@ -61,5 +61,8 @@ Tracked here, built in ai-dev-assistant:
 3. **CoT for ATAK:** post the deck as a marker with its status, and read the A13's position
    from the TAK server on the deck, for the HUD's globe and HOME / AWAY dots (see
    [ATAK.md](ATAK.md)).
-4. **Being told about the hardware:** battery, temperature and the radio's state, for the
+4. **Meshtastic:** answer approved Meshtastic nodes (the iPhone's radio) by direct message,
+   and pass messages between Meshtastic and Reticulum ("to A13: …"), through the deck's
+   Meshtastic link. See DESIGN, "SATI on Meshtastic".
+5. **Being told about the hardware:** battery, temperature and the radio's state, for the
    HUD (its SIGNAL light) and for SATI to mention when asked.

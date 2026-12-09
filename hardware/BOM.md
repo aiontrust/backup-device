@@ -15,6 +15,8 @@ own list (memory is built in; 19-20 V power).
 | Its cooling | Framework's fan and heatsink for that board | To check |
 | Memory, 64 GB | 2 × 32 GB DDR5 SO-DIMM, at the speed the board lists | $150-300 |
 | NVMe SSD, 2 TB | M.2 2280, PCIe 4.0 | $120-200 |
+| Hotspot adapter | ALFA AWUS036ACM (MediaTek MT7612U), dual-band AC1200, USB 3.0, 2 × 5 dBi antennas; the deck's own Wi-Fi (see DESIGN, "Wi-Fi") | $59.40 (Amazon, December 2026) |
+| Short USB cable and 2 RP-SMA extension cables | To put the ALFA under the top panel and its antennas on top | $10-20 |
 | Wi-Fi + Bluetooth card | M.2 2230 card the board supports (e.g. AMD RZ717 or Intel AX210), with antennas | $20-35 |
 | Screen, about 11.6", in the lid | Thin 11.6" 1080p portable monitor with USB-C (video and power on one cable) | $80-150 |
 | Thin flexible USB-C cable | For the run across the lid's hinge; rated for video (DisplayPort alt mode) | $15-25 |
@@ -23,6 +25,12 @@ own list (memory is built in; 19-20 V power).
 | USB microphone | Small, for the top panel | $10-20 |
 | Speaker | Small USB-powered, in the lower deck | $10-15 |
 | USB stick, 16 GB+ | For installing Linux | $8 |
+
+## Phones (phase 1)
+
+| Part | Example | Price |
+|---|---|---|
+| Galaxy A16 5G, one or several | Straight Talk, used on Wi-Fi only with no service; keep the receipt | $39.88 each |
 
 ## Power (phase 2)
 
@@ -73,7 +81,18 @@ The same board, relay and sensor as the Apache NAS watchdog, so spares are share
 Never power either board's radio on without its antenna attached: it can damage the
 radio chip.
 
-## The case (phase 4)
+## Meshtastic radio (phase 5)
+
+So the deck can see the Meshtastic devices (the iPhone's radio, the camp node, the Apache
+NAS) and SATI can answer them and pass messages to and from Reticulum. See [../docs/NETMAP.md](../docs/NETMAP.md).
+
+| Part | Example | Price |
+|---|---|---|
+| Heltec LoRa32 V4, 915 MHz | Like the NAS's, flashed with Meshtastic, USB to the deck, on the top panel | $20-35 (price to confirm) |
+| 915 MHz antenna for it | On a fold-flat mount, as far from the T-Beam's as the panel allows | $10-20 |
+| Small printed case or bracket | To hold it under the top panel | $5 |
+
+## The case (phase 6)
 
 | Part | Example | Price |
 |---|---|---|
@@ -84,10 +103,11 @@ radio chip.
 
 ## Rough totals (without the mainboard and its cooling)
 
-- Memory, storage, screen, keyboard and the rest of phase 1: about $465-845.
+- Memory, storage, screen, keyboard, hotspot adapter and the rest of phase 1: about $535-925.
+- Phones: $39.88 each.
 - Power: about $175-275, plus a second bank if wanted.
 - Watchdog, companion and fans: about $65-95.
-- Radios: about $105-200.
+- Radios: about $105-200, plus about $35-60 for the Meshtastic Heltec V4.
 - Case: about $95-125.
 
 Already own the Heltec V3 or the T-Beam? Take them off.
