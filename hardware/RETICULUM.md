@@ -66,6 +66,13 @@ deck's `~/.reticulum/config`:
   enable_transport = Yes      # pass traffic between its interfaces: this is the bridge
   share_instance = Yes
 
+  # Personal infrastructure: find the local network and link up with it by itself.
+  discover_interfaces = yes
+  autoconnect_discovered_interfaces = 2   # Reticulum suggests 2-3 for a node like this
+  required_discovery_value = 16           # only announces with enough proof of work
+  # interface_discovery_sources = <hash>  # optional: only accept announces from these
+  network_identity = ~/.reticulum/storage/identities/deck_network   # on the deck, never in git
+
 [interfaces]
   [[T-Beam RNode]]
     type = RNodeInterface
@@ -81,12 +88,30 @@ deck's `~/.reticulum/config`:
   [[Wi-Fi]]
     type = AutoInterface      # finds other Reticulum devices on the same network by itself,
                               # including phones on the deck's own hotspot
+    mode = gateway            # faces your devices: finds paths for them
 
   [[Tailnet]]
     type = TCPServerInterface
     listen_ip = 100.x.y.z     # the deck's Tailscale address: only the tailnet can connect
     listen_port = 4242
+    mode = gateway            # faces your devices too
+
+  [[Bootstrap]]
+    # A temporary way in when there's internet. Reticulum drops it once
+    # autoconnect_discovered_interfaces is reached. Pick a current entry from
+    # directory.rns.recipes or rmap.world when setting up.
+    type = TCPClientInterface
+    target_host = <from the directory>
+    target_port = <its port>
+    bootstrap_only = yes
 ```
+
+**Checking discovery:** `rnstatus -d` lists the interfaces the deck has discovered;
+`rnstatus -D <name>` prints one as a config entry. Read from Reticulum's manual (1.6.2) and
+not yet run: check the exact spelling of `bootstrap_only = yes` (the manual describes it but
+shows no example), that the deck's `rns` is new enough to have these options, and whether
+the T-Beam should be `mode = roaming` since the deck moves (left at the default for now).
+Nothing here sets `discoverable`, so the deck doesn't publish its own interfaces.
 
 The A13 reaches the deck three ways, and Sideband uses whichever is up:
 
@@ -102,6 +127,9 @@ Notes:
   radios together.
 - Keep power within the licence-free limits (FCC Part 15). Amateur-licence settings don't
   allow encryption, so they're out.
+- **Phones point only at the deck.** Sideband on the A13 and the A16s gets the deck's
+  interfaces (the Heltec, the hotspot, the deck's tailnet address) and no public gateway, so
+  everything goes through the deck.
 - On battery, bridging keeps Wi-Fi and the radio on. A switch in the deck's settings turns
   `enable_transport` off to save power; the deck still works as a plain node then.
 

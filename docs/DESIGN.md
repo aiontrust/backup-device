@@ -365,6 +365,46 @@ side and Wi-Fi and Tailscale on the other.
 
 **What LoRa is for:** short text, status and positions (roughly 1-20 kbit/s), not voice.
 
+### The deck is personal infrastructure
+
+Reticulum's own advice ([reticulum.network/connect](https://reticulum.network/connect.html),
+"Build Personal Infrastructure"): don't connect every phone and computer straight to a public
+gateway. Run your own Transport Node, connect your devices to it, and let it find and link up
+with the local network around it. Their example is a home node that sits still. Here the deck
+is that node, and the home goes where you go.
+
+**Your devices connect only to the deck.** SATI, the A13, the A16s and MeshChat reach
+Reticulum through the deck (its LoRa radio, its hotspot, its tailnet), never through a public
+gateway of their own. The deck is the one door between your devices and everyone else.
+
+**The deck connects to the wider network for you:**
+
+1. **Discovery on.** The deck listens for other people's Reticulum interfaces that are
+   announced nearby or across the network, checks them, and connects to a few of them by
+   itself: 2 or 3, which is Reticulum's suggestion for a node like this.
+2. **A bootstrap link to start.** When there's internet, a TCP link to a wider Reticulum
+   network (picked from the community directories Reticulum points to, such as
+   directory.rns.recipes) gets the deck in. It's marked `bootstrap_only`: once the deck has
+   connected to enough discovered interfaces, Reticulum drops the bootstrap link by itself,
+   and traffic goes through local paths run by real people instead of a distant server.
+3. **With no internet,** none of this is needed: LoRa, the hotspot and the tailnet keep
+   working exactly as above.
+
+**Because the deck moves,** this happens again at every new place: at a new camp or town it
+finds what's local there. Whether the bootstrap link comes back by itself when the
+discovered links fade (say, after driving away) isn't said in Reticulum's manual: to test.
+
+**The deck stays quiet about itself.** It connects to interfaces others publish, but doesn't
+publish its own for now: a published interface can carry a location, and the deck travels
+with you. Whether to publish at a fixed camp is an open question.
+
+**Only checked interfaces.** Discovery accepts announces that carry enough proof of work
+(`required_discovery_value`), optionally only from sources you trust, and the deck never
+turns on the option that connects to anything announced. The deck gets its own network
+identity for signing, kept on the encrypted disk, never in git.
+
+The config is in [../hardware/RETICULUM.md](../hardware/RETICULUM.md#the-decks-config-it-bridges).
+
 ### SATI on Meshtastic: answering and passing messages across
 
 Reticulum and Meshtastic can't hear each other, so SATI is the go-between. Reticulum stays
@@ -508,10 +548,14 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 - **The keyboard:** low profile enough for the closed lid.
 - **The screen:** an 11.6" portable monitor, or a bare panel?
 - **Top panel access:** magnets or thumb screws?
+- **Publishing the deck's interfaces:** stay unpublished everywhere, or publish (without a
+  location) when parked at a fixed camp, so the local network can find it?
 
 Decided: the deck is SATI's only computer on the road; Apache 2800, custom layered interior
 with fans; screen in the lid; keyboard and the deck's T-Beam RNode on the top panel; the A13
-a separate node with its own Heltec; ESPHome watchdog; the deck as the Reticulum bridge;
+a separate node with its own Heltec; ESPHome watchdog; the deck as the Reticulum bridge and
+the owner's personal Transport Node (devices connect only to it; discovery on, a
+bootstrap-only link to the wider network);
 ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment); the deck's own 5 GHz
 hotspot on an ALFA AWUS036ACM, separate from the card that joins outside Wi-Fi; a Heltec V4
 on Meshtastic to see the iPhone's radio, the camp node and the NAS, with SATI answering them
