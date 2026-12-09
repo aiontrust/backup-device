@@ -32,6 +32,7 @@ or PC would. When traveling, it's the only computer.
 | [hardware/BOM.md](hardware/BOM.md) | Parts list with rough prices |
 | [docs/ATAK.md](docs/ATAK.md) | Maps and positions over Reticulum |
 | [docs/NETMAP.md](docs/NETMAP.md) | The network map app and every connection around the deck |
+| [docs/BACKUP.md](docs/BACKUP.md) | Backups when the deck is the only computer |
 | [docs/SECURITY-HUB.md](docs/SECURITY-HUB.md) | Watching for anyone trying to get in, and what to do about it |
 | [hardware/RETICULUM.md](hardware/RETICULUM.md) | Building and setting up the two LoRa radios |
 | [hardware/CHECKLIST.md](hardware/CHECKLIST.md) | What to check before first power-up |

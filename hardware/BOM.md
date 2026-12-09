@@ -40,8 +40,13 @@ See [../docs/DESIGN.md](../docs/DESIGN.md#power).
 | Part | Example | Price |
 |---|---|---|
 | USB-C PD power bank, under 100 Wh | Two USB-C outputs, one of 100 W; ideally a low-current ("always on") mode for the watchdog | $80-150 |
-| Second bank (optional) | For a long day away from power | $80-150 |
-| 100 W USB-C charger | Runs the deck and charges the bank when plugged in; Framework's own 100 W adapter is $59 | $40-60 |
+| Second bank (optional) | For a long day away from power, or charging in the sun while the first runs the deck | $80-150 |
+| Board battery (the buffer, decided) | Framework's Laptop 13 battery, on the mainboard's battery connector, so a bank swap or a power blip doesn't shut the deck off; check it works outside a laptop | To check |
+| Wall charger | Two-port GaN USB-C, 140 W or more (one port 100 W to the deck) | $60-100 |
+| Car charger | 100 W USB-C PD, for the 12 V socket | $20-40 |
+| Folding solar panel | About 100 W, with a USB-C PD output | $150-250 |
+| Charging inlet | Panel-mount USB-C socket with a sealed cap, for the case wall, wired to the bank's input | $10-20 |
+| USB charging ports | A two-port USB socket on the top panel, from the 5 V rail, for the phones and the A13's Heltec | $5-10 |
 | USB-C PD trigger cable, fixed 12 V | From the bank's second port to the 5 V converter | $10-15 |
 | Inline fuse holder and fuse | On the 12 V side | $5 |
 | 5 V converter | DFRobot DFR1202 (6-24 V in, 5 V, 16 A max), as in the NAS | $15-20 |
@@ -99,7 +104,7 @@ NAS) and SATI can answer them and pass messages to and from Reticulum. See [../d
 | Part | Example | Price |
 |---|---|---|
 | Apache 2800 case | Harbor Freight | $40-50 |
-| Printed parts | Lower deck mounts, fan ducts, the removable top panel, the lid screen mount, the lid stay; ASA or PETG | $30-50 |
+| Printed parts | Lower deck mounts, fan ducts, the removable top panel, the lid screen mount, the lid stay, the cable garage and its flush flap; ASA or PETG | $30-50 |
 | Magnets or thumb screws | For lifting the top panel out | $10 |
 | M3 heat-set inserts, screws, standoffs | | $15 |
 
@@ -109,7 +114,17 @@ NAS) and SATI can answer them and pass messages to and from Reticulum. See [../d
   $1,800-2,000 at Framework's December 2026 memory and storage prices (64 GB is $1,050,
   2 TB is $505). Memory is the biggest cost now, more than the board.
 - Phones: $39.88 each.
-- Power: about $175-275, plus a second bank if wanted.
+- Power and charging: about $380-635 plus the board battery, and a second bank if wanted.
+
+## Backups (phase 1)
+
+See [../docs/BACKUP.md](../docs/BACKUP.md).
+
+| Part | Example | Price |
+|---|---|---|
+| Travel drive | Small USB-C SSD, 1-2 TB, carried apart from the deck | To check (storage prices rose in 2026) |
+| Spare SSD for the restore test | M.2 2280, so a full restore can be booted and checked | To check |
+| Cloud storage (optional) | An encrypted copy when there's internet | Monthly, by size |
 - Watchdog, companion and fans: about $70-100.
 - Radios: about $105-200, plus about $35-60 for the Meshtastic Heltec V4.
 - Case: about $95-125.

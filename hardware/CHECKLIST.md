@@ -14,6 +14,22 @@ Tick each one before moving on.
 - [ ] **The bank with only the watchdog running:** does it stay on, or switch itself off at
       low draw?
 - [ ] **USB-C 5 V pigtails:** 5.1 kΩ on CC1 and CC2 to ground; polarity metered.
+- [ ] **The board battery:** the bare board runs and charges Framework's battery outside a
+      laptop; then pull the bank's cable while it's running: the deck keeps going.
+- [ ] **The bank's pass-through:** plug the charger into the bank while it runs the deck,
+      and see whether its output drops (it shouldn't matter with the board battery in).
+- [ ] **The charging inlet:** charges with the lid shut; cap closed, it keeps water out
+      (test with a hose before trusting it).
+- [ ] **Each charger meters right:** wall, car and solar each give the deck the wattage they
+      should.
+
+## Backups
+
+- [ ] **Before SATI holds anything:** snapshots running, a first backup on the travel drive.
+- [ ] **The two keys are off the deck:** the backup password and the disk recovery key, on
+      paper and on the iPhone.
+- [ ] **A full restore** onto the spare SSD boots, and SATI, the radios and the hotspot come
+      back as they were.
 
 ## The computer
 
@@ -105,6 +121,9 @@ Tick each one before moving on.
       the level.
 
 ## The case
+
+- [ ] **The cable garage** holds the real charger, cable and car charger with the flap shut
+      flush, and nothing rattles when the case is carried.
 
 - [ ] **Measure every assumed dimension** before printing what depends on it: the case's
       inside, the computer's outline, cooler and ports, the screen's outline and thickness, the
