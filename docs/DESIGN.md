@@ -108,8 +108,9 @@ case, the ESP32 watchdog parts and the 5 V converter.
 
 **The layers, bottom up:**
 
-1. **Lower deck** (floor to about 70 mm): the computer with its cooler, the NVMe, the
-   battery, the 5 V converter, the ESP32 watchdog, the USB hub and the speaker. Heavy parts
+1. **Lower deck** (floor to about 70 mm): the computer with its cooler and its own battery,
+   the NVMe, the bank, the 5 V converter, the ESP32 watchdog, the USB hub, the speaker and
+   the cable garage. Heavy parts
    low and toward the hinge side, so the open case doesn't tip back.
 2. **Air gap and fans** between the lower deck's parts and the panel.
 3. **Top panel** (about 75-85 mm up, a removable printed plate): the keyboard, the T-Beam
@@ -118,6 +119,15 @@ case, the ESP32 watchdog parts and the 5 V converter.
    (the T-Beam's, the Heltec V4's and the hotspot's two Wi-Fi antennas) on mounts that fold
    flat, and the ALFA hotspot adapter underneath.
 4. **Lid:** the screen.
+
+**The cable garage:** a hidden compartment so the charging kit never gets left behind: the
+two-port wall charger, a USB-C cable long enough to reach a wall socket, and the car charger.
+It sits along the front of the lower deck, away from the computer's heat, under a flap in the
+top panel that sits flush and closes with magnets, so it doesn't look like a door. Lift the
+flap, take the cable out, plug it into the charging inlet and the wall. The charger is only
+stored there, never used inside the closed case: it gets warm, and mains power stays
+outside the deck. Size it around the real charger once it's chosen (a 140 W GaN charger is
+roughly a 7 cm cube, to measure).
 
 **The top panel comes out** for access to the lower deck: it rests on printed standoffs and
 is held by magnets or a few thumb screws, with a service loop in the cables that cross it
@@ -135,8 +145,9 @@ is held by magnets or a few thumb screws, with a service loop in the cables that
   needs vents through the case wall (drilled, with dust filters), which ends the case
   being waterproof. Open question.
 
-**Ports and charging:** the computer's ports, the charging input and one or two USB ports
-are reached at the edge of the top panel with the lid open, so the case isn't cut.
+**Ports and charging:** the computer's ports and one or two USB ports are reached at the
+edge of the top panel with the lid open. Charging comes in through one sealed USB-C inlet in
+the case wall, so it works with the lid shut.
 
 **Printed parts:** ASA or PETG, never PLA (it softens at about 60 °C in a closed case).
 Measure every assumed dimension before printing what depends on it. CAD goes in `cad/` once
@@ -230,23 +241,50 @@ The RNodes are ESP32 boards too, but run RNode firmware, which takes the whole b
 Depends on the computer. For the recommended Framework board:
 
 ```
-mains: 100 W USB-C charger ─┐
-                            ├── computer (USB-C PD, up to 100 W)
-battery: 100 W USB-C PD ────┘        └── lid screen (USB-C from the computer)
-
-battery's second port ── USB-C PD trigger, 12 V ── fuse ── 5 V converter (always on) ──┬── ESP32 watchdog, relay
-                                                                                       ├── case fans
-                                                                                       └── powered USB hub
+wall, car or sun ──▶ charging inlet on the case wall (USB-C, sealed cap)
+                          │
+                          ▼
+                     battery bank (99 Wh, pass-through) ──▶ computer (USB-C PD, up to 100 W)
+                          │                                  ├── its own battery on the board (the buffer)
+                          │                                  └── lid screen (USB-C from the computer)
+                          │
+bank's second port ── USB-C PD trigger, 12 V ── fuse ── 5 V converter (always on) ──┬── ESP32 watchdog, relay
+                                                                                    ├── case fans
+                                                                                    ├── powered USB hub
+                                                                                    └── USB charging ports for the phones and the A13's Heltec
 ```
 
 - **The battery:** a USB-C PD bank of just under 100 Wh (the airline limit) with two USB-C
-  outputs, one of 100 W for the computer. Swappable: carry a second for a long day.
+  outputs, one of 100 W for the computer, and pass-through charging (it runs the deck while
+  it charges). Carry a second for a long day.
+- **A battery on the board itself, as a buffer (decided).** The bare mainboard has no battery, so
+  anything that interrupts its USB-C power for a moment shuts it off hard: swapping banks,
+  plugging a charger into a bank (many banks drop their output for a second when they do),
+  or a cloud over a solar panel. Framework's own Laptop 13 battery plugs straight into the
+  board's battery connector and rides through all of that, like a laptop, and adds hours.
+  **To check before relying on it:** that the board runs and charges its battery outside a
+  laptop, the battery's capacity, size and price. If it can't, the fallback is a bank that
+  truly never drops its output, and shutting down before a swap.
 - **The always-on 5 V rail** comes from the bank's second port through a 12 V trigger and
   the same DFRobot DFR1202 converter as the NAS, so the watchdog and fans keep running when
   the computer is off. One common ground; a fuse on the 12 V side.
 - **Some banks switch off at low draw,** which would cut the watchdog while the computer is
   off. Check the chosen bank with only the ESP32 running.
-- **Plugged in:** a 100 W USB-C charger runs the computer and charges the bank.
+- **One charging inlet** on the case wall, a panel-mount USB-C socket with a sealed cap,
+  wired to the bank's input. The deck charges with the lid shut; with the cap closed the
+  case stays weatherproof. It's the one hole cut in the case.
+
+**Charging anywhere:**
+
+| Where | How | Notes |
+|---|---|---|
+| Wall | A two-port GaN USB-C charger, 140 W or more: one port to the deck's inlet (100 W), the other to a spare bank or the phones | One 100 W charger can't run the deck and charge a bank at full speed together |
+| Car | A 100 W USB-C PD charger in the 12 V socket, to the inlet | Engine running, so the car's battery isn't drained |
+| Sun, at camp | A folding 100 W panel with a USB-C PD output, best to a spare bank in the sun, swapped in when full | About half its rating in real sun; a few hundred Wh on a good day, enough for a day of light use |
+| Plane | Banks under 100 Wh, in carry-on, never checked | The board's own battery travels inside the deck |
+
+The deck's own USB ports (from the always-on 5 V rail) charge the phones and the A13's
+Heltec, slowly, even with the computer off.
 
 **Power budget** (estimates; measure on the real board):
 
@@ -260,7 +298,8 @@ battery's second port ── USB-C PD trigger, 12 V ── fuse ── 5 V conve
 | ALFA hotspot | 1 W | 2 W |
 | **Total** | **about 16-27 W** | **about 80 W** |
 
-About 4-6 hours of light use on a 99 Wh bank; much less with a model working hard. Heavy
+About 4-6 hours of light use on a 99 Wh bank, more with the board's own battery (to
+measure); much less with a model working hard. Heavy
 model work is best plugged in.
 
 ## Wi-Fi: the deck's own network
@@ -497,6 +536,7 @@ settings only, because amateur bands don't allow encryption.
 | Security | nftables firewall, USBGuard, Suricata, a file-integrity check; the Security Hub service and its view | This repo, `software/security-hub/`; see [SECURITY-HUB.md](SECURITY-HUB.md) |
 | Maps | ATAK-CIV on the A13; FreeTAKServer or OpenTAKServer and the CoT bridge on the deck; the deck's position from the ESP32's GNSS | See [ATAK.md](ATAK.md) |
 | Watchdog link | A small service between the ESP32 and SATI | This repo, `software/` |
+| Backups | `restic`, encrypted, to the travel drive and to the Apache NAS; Btrfs snapshots for undo | This repo, `software/backup/`; see [BACKUP.md](BACKUP.md) |
 | Offline extras | Kiwix (offline Wikipedia, manuals), offline map tiles for ATAK | Later |
 
 **For SATI (in its own repo, later):** speech without the internet (SATI's voice uses Google
@@ -506,10 +546,12 @@ from its REMOTE.md, and CoT: posting the deck as a marker and reading positions 
 ## Phases
 
 1. **The computer on the bench.** Board, memory, NVMe, Wi-Fi, a screen; Linux, Docker and
-   SATI running; the firewall and USBGuard before joining any outside network; the ALFA
+   SATI running; the firewall and USBGuard before joining any outside network; Btrfs
+   snapshots and the first backup to the travel drive; the ALFA
    hotspot with an A16 reaching the HUD over it; LM Studio with a 7-14B model. Measure tokens per second, watts and
    temperatures.
-2. **Power and the watchdog.** Battery, 5 V rail, ESP32 with relay, fans, sensors, GNSS,
+2. **Power and the watchdog.** Battery, the board's own battery, the charging inlet and
+   chargers (wall, car, solar), 5 V rail, ESP32 with relay, fans, sensors, GNSS,
    push to talk, light and OLED, the case switches.
 3. **Reticulum.** Both RNodes (the deck's T-Beam, the A13's Heltec) flashed and tested;
    `rnsd`, SATI's Reticulum service, MeshChat; the deck bridging; the A13 reaching SATI with
@@ -530,7 +572,8 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 
 - **Full-disk encryption** (LUKS) with a passphrase at boot. Without it, a lost deck is a
   lost set of keys.
-- **If the deck is lost:** rotate the Anthropic key, the Google key and the Neon password,
+- **Backups** are encrypted and kept off the deck: [BACKUP.md](BACKUP.md).
+- **If the deck is lost:** restore onto a new board from the backups, and rotate the Anthropic key, the Google key and the Neon password,
   and revoke its Tailscale node.
 - SATI's own rules still hold: its device gate, `docker-guard`, and the terminal and code
   running only on the deck itself.

@@ -70,6 +70,7 @@ comes from.
 - **Unexpected programs listening** on a port, or Docker containers that aren't SATI's.
 - **System files changed** outside updates (a file-integrity check, run daily).
 - **Updates waiting,** and whether disk encryption is on (it always should be).
+- **Backups:** how old each copy is, and any that failed ([BACKUP.md](BACKUP.md)).
 
 **The case** (from the ESP32 watchdog, which stays on with the computer off):
 
