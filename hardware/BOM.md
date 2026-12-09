@@ -61,6 +61,7 @@ The same board, relay and sensor as the Apache NAS watchdog, so spares are share
 | NeoPixel | One Adafruit NeoPixel (WS2812B), on the top panel | $2-5 |
 | Push-to-talk button | On the top panel | $3 |
 | Case fans, 2 | 60-80 mm, 4-pin PWM, 5 V (or 12 V from the trigger) | $20-30 |
+| Magnet (reed) switches, 2 | For the Security Hub: lid and top panel opened | $5 |
 | Protoboard, headers, jumper wire | | $10 |
 
 ## Reticulum radios (phase 3)
@@ -106,7 +107,7 @@ NAS) and SATI can answer them and pass messages to and from Reticulum. See [../d
 - Memory, storage, screen, keyboard, hotspot adapter and the rest of phase 1: about $535-925.
 - Phones: $39.88 each.
 - Power: about $175-275, plus a second bank if wanted.
-- Watchdog, companion and fans: about $65-95.
+- Watchdog, companion and fans: about $70-100.
 - Radios: about $105-200, plus about $35-60 for the Meshtastic Heltec V4.
 - Case: about $95-125.
 

@@ -118,6 +118,9 @@ stranger on the hotspot easy to spot.
 - It shows positions, so it's as sensitive as the TAK server.
 - Read-only: Netmap watches the network, it doesn't run it. Sending is SATI's job.
 
+The [Security Hub](SECURITY-HUB.md) is a second view in the same window, using the same
+collector and names file: Netmap shows what's connected, the Hub what's trying to get in.
+
 ## Order of work
 
 1. Reticulum and the hotspot (the two the deck has from phase 3; phase 1 for the hotspot).
