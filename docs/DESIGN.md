@@ -190,6 +190,7 @@ is off.
 | Case fans | Two 4-pin PWM fans | PWM out on a free GPIO each; tach in optional |
 | Push to talk | A button on the top panel, to GND | GPIO27, internal pull-up |
 | Status light | One NeoPixel on the top panel | a free GPIO, e.g. GPIO25 |
+| Case opened (for the Security Hub) | Two magnet (reed) switches, one on the lid, one on the top panel, to GND | e.g. GPIO32 and GPIO33, internal pull-ups |
 | Status screen, always on | 0.96" SSD1306 OLED, same I2C bus | GPIO21/22 |
 | Battery gauge | INA219 or INA226, same I2C bus | GPIO21/22 |
 | Position and time | A UART GNSS module with a patch antenna (u-blox M8/M10 class, or a Quectel L76K / ATGM336H), under the top panel with sky view when the lid is open | GPIO16 RX ← module TX, GPIO17 TX → module RX (UART2), 3V3 |
@@ -208,7 +209,8 @@ is off.
 
 **Talking to the computer:** USB serial, short text lines both ways: `btn ptt down`,
 `bat 14.8V 2.1A 71%`, `env 41.5C 30%`, `fan 60%`, `gps 3D 40.7128 -74.0060 12m`,
-`time 2026-12-08T15:04:05Z`, `led thinking`, `oled <line 1>|<line 2>`, `ping`. A small service on the computer passes push to talk to SATI's HUD and shows SATI's
+`time 2026-12-08T15:04:05Z`, `case lid open`, `lock on`, `led thinking`,
+`oled <line 1>|<line 2>`, `ping`. A small service on the computer passes push to talk to SATI's HUD and shows SATI's
 state on the light and OLED.
 
 **GNSS:** ESPHome's `gps` component reads the module on UART2 and its `time` platform takes
@@ -492,6 +494,7 @@ settings only, because amateur bands don't allow encryption.
 | Hotspot | `hostapd` on the ALFA, NAT to the built-in card, a DHCP server (e.g. `dnsmasq`) | On the host |
 | Meshtastic | The deck's Meshtastic link (the `meshtastic` Python library) holding the Heltec V4; SATI's Meshtastic side | On the host; the link in this repo, `software/meshlink/` |
 | Netmap | A collector service and its app window, every device and link on one screen | This repo, `software/netmap/`; see [NETMAP.md](NETMAP.md) |
+| Security | nftables firewall, USBGuard, Suricata, a file-integrity check; the Security Hub service and its view | This repo, `software/security-hub/`; see [SECURITY-HUB.md](SECURITY-HUB.md) |
 | Maps | ATAK-CIV on the A13; FreeTAKServer or OpenTAKServer and the CoT bridge on the deck; the deck's position from the ESP32's GNSS | See [ATAK.md](ATAK.md) |
 | Watchdog link | A small service between the ESP32 and SATI | This repo, `software/` |
 | Offline extras | Kiwix (offline Wikipedia, manuals), offline map tiles for ATAK | Later |
@@ -503,19 +506,20 @@ from its REMOTE.md, and CoT: posting the deck as a marker and reading positions 
 ## Phases
 
 1. **The computer on the bench.** Board, memory, NVMe, Wi-Fi, a screen; Linux, Docker and
-   SATI running; the ALFA hotspot with an A16 reaching the HUD over it; LM Studio with a 7-14B model. Measure tokens per second, watts and
+   SATI running; the firewall and USBGuard before joining any outside network; the ALFA
+   hotspot with an A16 reaching the HUD over it; LM Studio with a 7-14B model. Measure tokens per second, watts and
    temperatures.
 2. **Power and the watchdog.** Battery, 5 V rail, ESP32 with relay, fans, sensors, GNSS,
-   push to talk, light and OLED.
+   push to talk, light and OLED, the case switches.
 3. **Reticulum.** Both RNodes (the deck's T-Beam, the A13's Heltec) flashed and tested;
    `rnsd`, SATI's Reticulum service, MeshChat; the deck bridging; the A13 reaching SATI with
    Wi-Fi and data off.
 4. **ATAK.** The TAK server on the deck, ATAK-CIV on the A13 over Wi-Fi first, then the CoT
    bridge over Reticulum and LoRa; the deck's position; SATI on the map.
-5. **Netmap and Meshtastic.** Netmap for Reticulum and the hotspot first (the hotspot part
+5. **Netmap, Meshtastic and the Security Hub.** Netmap for Reticulum and the hotspot first (the hotspot part
    can start in phase 1), then Tailscale, SATI and the ESP32; then the Heltec V4 on
    Meshtastic and its nodes, SATI answering the iPhone over Meshtastic, and passing messages
-   between the iPhone and the A13.
+   between the iPhone and the A13. Then the Security Hub beside Netmap.
 6. **The case.** Measure the case; CAD for the lower deck, the top panel and the lid screen
    mount; print, assemble, and test heat with the lid open and closed.
 7. **Offline extras.** Offline speech in SATI, Kiwix, offline map tiles.
@@ -539,6 +543,27 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
   a shared channel.
 - Positions are sensitive: the TAK server is never reachable from the internet, only by
   approved devices on the deck, the tailnet or Reticulum.
+- **A firewall from day one:** nothing on the deck answers from an outside network (hotel or
+  café Wi-Fi); the hotspot and the tailnet reach only SATI's HUD, Reticulum and the TAK
+  server. Unknown USB devices are blocked until allowed.
+
+### The Security Hub
+
+A view beside Netmap that watches everything trying to get in and tells you in plain
+words: scans from hotel Wi-Fi, a stranger on the hotspot, someone probing SATI's HUD,
+SATI's device gate saying no, unknown Reticulum or Meshtastic identities, failed logins,
+unknown USB devices, and the case opened or moved while the deck is locked (magnet switches
+and GNSS on the ESP32). Alerts, Investigate (SATI explains, offline too) and Respond: one-off
+actions (block, slow down, quicksand, kick off, leave the network, Blitz, lockdown; always
+asked first) and protections you switch on that then act by themselves (stop probing, rate
+limit, guard the login, strangers wait, quicksand for scanners). **Quicksand** is a tarpit
+and honeypot together: an attacker gets slow, fake pages while the deck logs every move.
+**Blitz** throws everything at one attacker at once while your own devices keep working;
+it never attacks back. Four levels of readiness set how watchful the deck is: **At ease**,
+**Parade rest** (outside networks), **Stand To** (early warning: a new network, the deck
+locked, small alerts adding up) and **Attention** (a Blitz); it steps back down one level at a
+time. High alerts reach your phone
+over Reticulum or Meshtastic. Design: [SECURITY-HUB.md](SECURITY-HUB.md).
 
 ## Open questions
 
@@ -559,4 +584,6 @@ bootstrap-only link to the wider network);
 ATAK over Reticulum; no Wi-Fi HaLow (it needs different equipment); the deck's own 5 GHz
 hotspot on an ALFA AWUS036ACM, separate from the card that joins outside Wi-Fi; a Heltec V4
 on Meshtastic to see the iPhone's radio, the camp node and the NAS, with SATI answering them
-and passing messages between Meshtastic and Reticulum; Netmap to show it all.
+and passing messages between Meshtastic and Reticulum; Netmap to show it all; a firewall from
+day one and a Security Hub that acts only when you say so, or through protections you've
+switched on.

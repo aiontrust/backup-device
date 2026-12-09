@@ -81,6 +81,29 @@ Tick each one before moving on.
       then grey.
 - [ ] **A new device shows as new** until it's named.
 
+## Security
+
+- [ ] **Firewall before the first outside network:** from another device on the same
+      network, a port scan of the deck finds nothing open, and the Hub shows the scan.
+- [ ] **The hotspot reaches only what it should:** an A16 gets SATI's HUD, Reticulum and the
+      TAK server, nothing else.
+- [ ] **USBGuard:** a new USB stick is blocked until allowed; the keyboard, the radios and
+      the ESP32 still work after a reboot.
+- [ ] **Case switches:** with the deck locked and the computer off, open the lid; at the next
+      boot the Hub shows it.
+- [ ] **Respond actions undo:** block, slow down, kick off and lockdown each undo cleanly from
+      the Hub.
+- [ ] **Protections:** with "Stop probing" on, a dirbuster-style run from an A16 against SATI's
+      HUD gets that A16 blocked for an hour; with it off, only an alert.
+- [ ] **Quicksand:** an A16 sent into it gets slow, fake pages and can't reach the real HUD;
+      every request shows on the Hub; a tripwire key typed into SATI's real device gate
+      raises a critical alert.
+- [ ] **Blitz:** Blitz from an A16 test attack; the other A16 and the A13 keep working; the
+      deck shows Attention; stepping down goes to Parade rest and keeps the saved evidence.
+- [ ] **Readiness levels:** joining a new network goes to Stand To and back to Parade rest
+      after a quiet half hour; locking the deck goes to Stand To; the OLED and NeoPixel show
+      the level.
+
 ## The case
 
 - [ ] **Measure every assumed dimension** before printing what depends on it: the case's

@@ -19,6 +19,8 @@ or PC would. When traveling, it's the only computer.
   the camp node and the Apache NAS too.
 - **SATI on Meshtastic:** SATI answers the iPhone over Meshtastic and passes messages between
   it and the A13 on Reticulum.
+- **A Security Hub:** a firewall from day one, and one screen that shows who's trying to get
+  in (hotel Wi-Fi scans, strangers on the hotspot, the case opened while away) and what to do.
 
 (The name `backup-device` is from the first plan, when this was a backup.)
 
@@ -30,6 +32,7 @@ or PC would. When traveling, it's the only computer.
 | [hardware/BOM.md](hardware/BOM.md) | Parts list with rough prices |
 | [docs/ATAK.md](docs/ATAK.md) | Maps and positions over Reticulum |
 | [docs/NETMAP.md](docs/NETMAP.md) | The network map app and every connection around the deck |
+| [docs/SECURITY-HUB.md](docs/SECURITY-HUB.md) | Watching for anyone trying to get in, and what to do about it |
 | [hardware/RETICULUM.md](hardware/RETICULUM.md) | Building and setting up the two LoRa radios |
 | [hardware/CHECKLIST.md](hardware/CHECKLIST.md) | What to check before first power-up |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | SATI on the deck: what lives where, and what SATI still needs |

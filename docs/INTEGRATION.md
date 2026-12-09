@@ -64,5 +64,10 @@ Tracked here, built in ai-dev-assistant:
 4. **Meshtastic:** answer approved Meshtastic nodes (the iPhone's radio) by direct message,
    and pass messages between Meshtastic and Reticulum ("to A13: …"), through the deck's
    Meshtastic link. See DESIGN, "SATI on Meshtastic".
-5. **Being told about the hardware:** battery, temperature and the radio's state, for the
+5. **Security events for the deck's Security Hub:** write device-gate refusals, requests
+   from unknown Reticulum and Meshtastic identities, and the HUD's web errors where the Hub
+   can read them; explain an alert when asked; send high and critical alerts to the owner's
+   phone over Reticulum or Meshtastic. Never act on an alert without the owner's OK. See
+   [SECURITY-HUB.md](SECURITY-HUB.md).
+6. **Being told about the hardware:** battery, temperature and the radio's state, for the
    HUD (its SIGNAL light) and for SATI to mention when asked.
