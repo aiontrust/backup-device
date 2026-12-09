@@ -62,18 +62,18 @@ Candidates:
 |---|---|---|---|
 | What it is | A laptop's mainboard, run on its own | A single-board PC | A mini-ITX motherboard |
 | CPU / GPU | Ryzen AI 5 340 to AI 9 HX 370; Radeon 800M graphics (890M on the HX 370) | Intel Core i5-1340P, 12 cores; Intel Iris Xe (80 EU) | Ryzen 9 7945HX (mobile, desktop-class power); small Radeon graphics |
-| Memory | DDR5 SO-DIMM, up to 96 GB | Up to 32 GB LPDDR5-6400 | Not read |
+| Memory | **2 × DDR5-5600 SO-DIMM sockets, up to 96 GB** (bought with it or your own) | Up to 32 GB LPDDR5-6400 | Not read |
 | Storage | M.2 2280 NVMe | 2 × M.2 NVMe (PCIe 4.0 and 3.0) | Not read |
 | Wi-Fi | M.2 slot for a Wi-Fi card | M.2 E-key slot (AX210); card not included | Not read |
-| Video | USB-C with DisplayPort | HDMI 2.1, 2 × Thunderbolt 4, **internal eDP connector** | Not read |
+| Video | USB-C with DisplayPort; HDMI and DP expansion cards | HDMI 2.1, 2 × Thunderbolt 4, **internal eDP connector** | Not read |
 | Power | USB-C PD | 19-20 V DC jack (5.5 × 2.5 mm), plus a USB-C input (PD not stated) | Not read |
-| Extras | Its own fan and heatsink module | **ATmega32U4 with GPIO on board**; 2 × 2.5 GbE | 170 × 170 mm |
+| Extras | Its own fan and heatsink module; ports are Framework expansion cards in its USB-C slots (USB-C, USB-A, HDMI, DP, Ethernet, 250 GB and 1 TB storage, microSD, SD) | **ATmega32U4 with GPIO on board**; 2 × 2.5 GbE | 170 × 170 mm |
 | Size | To measure | 146 × 102 × 24 mm | 170 × 170 mm |
-| Price | To check | To check (not on the product page) | $383.90 (sold out, December 2026) |
-| Verified? | **No:** Framework's site refused the fetch; these are from memory, check them | Yes, LattePanda's spec page | Partly; its specs tab wasn't readable |
+| Price | **$849 for the AI 9 HX 370 board** (on sale from $999; $399 for the AI 5 340, $599 for the AI 7 350), December 2026 | To check (not on the product page) | $383.90 (sold out, December 2026) |
+| Verified? | **Mostly:** price and the 890M from Framework's mainboard page; memory and expansion cards from Framework's configurator (checked by the owner). Still to confirm: how many USB-C ports the bare board has, and which charge and carry DisplayPort | Yes, LattePanda's spec page | Partly; its specs tab wasn't readable |
 
-**Recommendation: the Framework mainboard with a Ryzen AI 9 HX 370 and 64 GB**, once its
-specs are confirmed on Framework's site:
+**Recommendation: the Framework mainboard with a Ryzen AI 9 HX 370 and 64 GB** (2 × 32 GB in
+its two sockets, leaving room to go to 96 GB):
 
 - The strongest graphics of the three for local models, and memory that can grow to 96 GB,
   which is what decides how big a model fits.
@@ -567,7 +567,7 @@ over Reticulum or Meshtastic. Design: [SECURITY-HUB.md](SECURITY-HUB.md).
 
 ## Open questions
 
-- **The computer:** the Framework Ryzen AI 300 mainboard (recommended, specs to confirm), or
+- **The computer:** the Framework Ryzen AI 9 HX 370 mainboard (recommended, $849, memory confirmed), or
   the LattePanda Sigma?
 - **Vents through the case** for running hard with the lid closed, or lid-open only?
 - **The keyboard:** low profile enough for the closed lid.

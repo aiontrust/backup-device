@@ -5,17 +5,18 @@ The phases are in [../docs/DESIGN.md](../docs/DESIGN.md#phases).
 
 ## The computer (phase 1)
 
-For the recommended Framework Laptop 13 mainboard; its parts and prices weren't readable
-from Framework's site, so confirm each there. The LattePanda Sigma alternative needs its
+For the recommended Framework Laptop 13 mainboard. The board's price is from Framework's
+page; check the rest there before buying. The LattePanda Sigma alternative needs its
 own list (memory is built in; 19-20 V power).
 
 | Part | Example | Price |
 |---|---|---|
-| Mainboard | Framework Laptop 13, AMD Ryzen AI 300 (AI 9 HX 370 recommended) | To check |
+| Mainboard | Framework Laptop 13, AMD Ryzen AI 9 HX 370 (Radeon 890M) | $849 (Framework, December 2026; was $999) |
 | Its cooling | Framework's fan and heatsink for that board | To check |
-| Memory, 64 GB | 2 × 32 GB DDR5 SO-DIMM, at the speed the board lists | $150-300 |
-| NVMe SSD, 2 TB | M.2 2280, PCIe 4.0 | $120-200 |
+| Memory, 64 GB | 2 × 32 GB DDR5-5600 SO-DIMM (the board has 2 sockets, up to 96 GB). Always two sticks: the graphics share the memory, and two sticks give twice the speed, which local models need | $1,050 from Framework (December 2026); compare elsewhere |
+| NVMe SSD, 2 TB | M.2 2280, PCIe 4.0 (e.g. SanDisk SN7100) | $505 from Framework (December 2026); compare elsewhere |
 | Hotspot adapter | ALFA AWUS036ACM (MediaTek MT7612U), dual-band AC1200, USB 3.0, 2 × 5 dBi antennas; the deck's own Wi-Fi (see DESIGN, "Wi-Fi") | $59.40 (Amazon, December 2026) |
+| Expansion cards | Framework's cards for the board's USB-C slots: e.g. USB-A for the radios, Ethernet for wired networks; one slot stays USB-C for the lid screen and one for power | USB-C $10, USB-A $10, HDMI $22, DisplayPort $19, Ethernet (2.5 Gbit, RTL8156) $39, microSD $19, SD $25 (Framework, December 2026) |
 | Short USB cable and 2 RP-SMA extension cables | To put the ALFA under the top panel and its antennas on top | $10-20 |
 | Wi-Fi + Bluetooth card | M.2 2230 card the board supports (e.g. AMD RZ717 or Intel AX210), with antennas | $20-35 |
 | Screen, about 11.6", in the lid | Thin 11.6" 1080p portable monitor with USB-C (video and power on one cable) | $80-150 |
@@ -40,7 +41,7 @@ See [../docs/DESIGN.md](../docs/DESIGN.md#power).
 |---|---|---|
 | USB-C PD power bank, under 100 Wh | Two USB-C outputs, one of 100 W; ideally a low-current ("always on") mode for the watchdog | $80-150 |
 | Second bank (optional) | For a long day away from power | $80-150 |
-| 100 W USB-C charger | Runs the deck and charges the bank when plugged in | $40-60 |
+| 100 W USB-C charger | Runs the deck and charges the bank when plugged in; Framework's own 100 W adapter is $59 | $40-60 |
 | USB-C PD trigger cable, fixed 12 V | From the bank's second port to the 5 V converter | $10-15 |
 | Inline fuse holder and fuse | On the 12 V side | $5 |
 | 5 V converter | DFRobot DFR1202 (6-24 V in, 5 V, 16 A max), as in the NAS | $15-20 |
@@ -104,7 +105,9 @@ NAS) and SATI can answer them and pass messages to and from Reticulum. See [../d
 
 ## Rough totals (without the mainboard and its cooling)
 
-- Memory, storage, screen, keyboard, hotspot adapter and the rest of phase 1: about $535-925.
+- Memory, storage, screen, keyboard, hotspot adapter and the rest of phase 1: about
+  $1,800-2,000 at Framework's December 2026 memory and storage prices (64 GB is $1,050,
+  2 TB is $505). Memory is the biggest cost now, more than the board.
 - Phones: $39.88 each.
 - Power: about $175-275, plus a second bank if wanted.
 - Watchdog, companion and fans: about $70-100.
@@ -118,3 +121,12 @@ Already own the Heltec V3 or the T-Beam? Take them off.
 - **915 MHz** for every radio part in the US; 868 MHz boards are for Europe.
 - **The bank's 12 V:** most 60 W+ banks offer 5/9/12/15/20 V over USB-C PD; the trigger cable
   has to ask for 12 V specifically.
+
+**Framework's December 2026 memory and storage prices**, from its configurator, for
+comparing:
+
+| Memory (DDR5-5600) | Price | | Storage (PCIe 4.0 M.2 2280) | Price |
+|---|---|---|---|---|
+| 32 GB (2 × 16 GB) | $530 | | SanDisk SN7100 1 TB | $235 |
+| 64 GB (2 × 32 GB) | $1,050 | | SanDisk SN7100 2 TB | $505 |
+| 96 GB (2 × 48 GB) | $2,000 | | SanDisk SN7100 4 TB | $875 |
