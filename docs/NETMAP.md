@@ -94,7 +94,7 @@ later.)
 
 | Source | What it gives | How |
 |---|---|---|
-| Reticulum | Interfaces and their state, the path table (who, how many hops, through which interface), announces with LXMF names, LoRa RSSI and SNR | Connects to `rnsd` as a client, like `rnstatus` and `rnpath` do |
+| Reticulum | Interfaces and their state, the path table (who, how many hops, through which interface), announces with LXMF names, LoRa RSSI and SNR; interfaces discovered nearby, which ones the deck connected to, and whether the bootstrap link is still up | Connects to `rnsd` as a client, like `rnstatus`, `rnstatus -d` and `rnpath` do |
 | Hotspot | Each phone on it, its signal, how long connected; its IP and name | `iw dev <ALFA> station dump`, and the DHCP leases from `dnsmasq` |
 | Tailscale | Devices on the tailnet, online or not, direct or relayed | `tailscale status --json` |
 | Meshtastic | Every node the Heltec V4 has heard: name, SNR, hops away, last heard, battery, position | The deck's Meshtastic link (its node list) |

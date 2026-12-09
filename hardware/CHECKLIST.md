@@ -55,6 +55,11 @@ Tick each one before moving on.
 - [ ] **Flash both stock** and test on the desk before any custom build
       ([RETICULUM.md](RETICULUM.md)).
 - [ ] **Same radio settings both ends:** frequency, bandwidth, spreading factor, coding rate.
+- [ ] **Discovery and the bootstrap link:** with internet, `rnstatus` shows the bootstrap link
+      up; after a while `rnstatus -d` lists discovered interfaces, the deck connects to 2,
+      and the bootstrap link drops. Turn the internet off and on, or move, and see what
+      comes back.
+- [ ] **Phones go through the deck:** Sideband on each phone has no public gateway set.
 
 ## Meshtastic radio
 
