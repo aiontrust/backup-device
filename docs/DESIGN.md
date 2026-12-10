@@ -601,6 +601,8 @@ actions (block, slow down, quicksand, kick off, leave the network, Blitz, lockdo
 asked first) and protections you switch on that then act by themselves (stop probing, rate
 limit, guard the login, strangers wait, quicksand for scanners). **Quicksand** is a tarpit
 and honeypot together: an attacker gets slow, fake pages while the deck logs every move.
+**Protocol 237** lies behind its fake login: a generated maze of ever-deeper fake levels,
+each with another login, different for each attacker and with no way out.
 **Blitz** throws everything at one attacker at once while your own devices keep working;
 it never attacks back. Four levels of readiness set how watchful the deck is: **At ease**,
 **Parade rest** (outside networks), **Stand To** (early warning: a new network, the deck

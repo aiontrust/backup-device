@@ -106,6 +106,7 @@ Each action asks you to confirm, is logged, and can be undone from the same scre
 | Leave this network | Turns off the built-in card's outside Wi-Fi |
 | Drop this interface | Disconnects a discovered Reticulum interface and ignores it |
 | Allow this USB device | Lets a blocked USB device in |
+| Protocol 237 | Lets that address "break in" to the quicksand's fake login, into a maze with no bottom (below) |
 | **Blitz** | Everything at once against one attacker, while your own devices keep working (below) |
 | **Lockdown** | Outside Wi-Fi off, hotspot off, bridging off; only LoRa to your approved devices and SATI keep working |
 
@@ -160,13 +161,63 @@ quicksand. Checked on the deck, so it works offline.
 - The real services stay behind the firewall: an address in the quicksand can't reach them
   at all, however long it waits.
 
+### Protocol 237: the abyss
+
+Quicksand shows an attacker a fake login page. Protocol 237 is what's behind it: let them
+"get in", and every room they reach has another locked door leading deeper. Each level
+looks more secret than the last (an admin page, then a server console, then a backups
+folder, then a keys vault), and each has its own login to crack. There's no bottom. The
+deeper they go, the more of their time, tools and methods the deck records.
+
+**How a login "works":** the fake login refuses the first few tries, then accepts one, so it
+feels like they guessed it. Every password they try is logged. Some levels need a key found
+on the level above, so they feel like they're solving it.
+
+**The maze is generated, not written.** A small program builds each page the moment it's
+asked for, from a seed made for that attacker:
+
+- **The same for them, every time.** Going back to a page shows the same page, with the same
+  files and links, so it holds up when they take notes or run their tools twice.
+- **Different for everyone.** Each attacker gets their own maze, so two of them comparing
+  notes (or one coming back from a new address) find nothing that matches.
+- **No way out, by design.** There's no goal anywhere in it. Each page has a few doors:
+  most lead deeper, some loop quietly back to a level they've already been through, a few
+  are dead ends. The loops make it a maze rather than a tunnel, and the generator never
+  creates an exit, so it can't be solved, only walked.
+- **Always one more door.** Every level hints at the next ("the real backups are on the
+  archive server"), so there's always a reason to keep going.
+
+**What they find inside:** generated file names, folder listings, logs and configs that look
+plausible and mean nothing, all served through the tarpit, so every page and "download"
+crawls. Scattered through it are the quicksand's tripwire keys: if one ever turns up at the
+real deck, it's a critical alert. The fake pages imitate a generic server, never a real
+company or service.
+
+**What you see:** the Hub shows each visitor's depth and time inside ("level 14, 2 hours 31
+minutes, 312 passwords tried"), a map of the path they took, and every password and command
+they used. SATI reads the trail and tells you what they were after.
+
+**Limits, on top of Quicksand's:**
+
+- **Cheap to run.** Pages come from templates and the generator, not from SATI's model, so
+  an attacker can never make the deck think hard or drain the battery. Any model-written
+  text is made ahead of time, while plugged in, and reused. It caps how many visitors it
+  holds at once and how much it logs.
+- **Walled off.** The maze runs as its own small service in a locked-down container, with no
+  access to your files, SATI or the network outside the deck. Anything an attacker uploads
+  is kept as evidence and never opened or run.
+- **Never harmful.** Nothing in the maze runs on the attacker's machine: no scripts that
+  attack back, no booby-trapped files, no decompression bombs. It only wastes their time.
+- Web only for now. If SSH is ever opened, a ready-made fake shell (such as Cowrie) could do
+  the same job there.
+
 ### Blitz: everything at once
 
 Lockdown retreats. Blitz goes after one attacker with more moves than they can answer, in a
 split second, while everything else keeps working. One tap (asked first, like every action):
 
-1. **Block and slow:** that address goes into the quicksand; the rest of that network is
-   slowed down.
+1. **Block and slow:** that address goes into the quicksand, with Protocol 237 behind its
+   login; the rest of that network is slowed down.
 2. **Every protection on:** all five, if they weren't already.
 3. **Evidence saved:** a snapshot of the logs, the connections and Netmap at that moment, on
    the encrypted disk, so nothing is lost if it gets busy.
@@ -194,7 +245,7 @@ at Stand To and Attention, so you can see it with the screen off.
 |---|---|---|
 | **At ease** | Normal: the hotspot, your own devices, nothing odd going on | The firewall and the protections you've chosen for At ease; alerts on the Hub, high and critical ones to your phone |
 | **Parade rest** | On an outside network (hotel, café), or cooling off after Attention | Adds Strangers wait, Rate limit and Stop probing; the deck stays still and watchful |
-| **Stand To** | The early warning. Like Stand To at dawn and dusk in the field, when an attack is most likely: the first half hour on a new network, arriving somewhere new, the deck locked while you're away, or a few small alerts adding up | Every protection on, Quicksand for scanners included; medium alerts reach your phone too; SATI reviews every new alert as it comes in |
+| **Stand To** | The early warning. Like Stand To at dawn and dusk in the field, when an attack is most likely: the first half hour on a new network, arriving somewhere new, the deck locked while you're away, or a few small alerts adding up | Every protection on, Quicksand for scanners included, with Protocol 237 behind it; medium alerts reach your phone too; SATI reviews every new alert as it comes in |
 | **Attention** | An attack is on: you've called a Blitz | Everything in the Blitz; SATI watches the rest of the field |
 
 **Going up:**
@@ -235,6 +286,8 @@ All on the deck, in this repo (`software/security-hub/`), since it's about this 
   disk.
 - **Responses** go through a small helper that can do only the actions in the table above,
   nothing else, so the app itself doesn't run as root.
+- **Protocol 237:** the maze generator, part of the same decoy service, in its own
+  locked-down container.
 - **The quicksand:** a small decoy service in this repo for the tarpit and honeypot pages
   (and a ready-made SSH tarpit, such as `endlessh`, if SSH is ever exposed), behind firewall
   rules that send only the chosen addresses to it.

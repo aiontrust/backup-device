@@ -114,6 +114,9 @@ Tick each one before moving on.
 - [ ] **Quicksand:** an A16 sent into it gets slow, fake pages and can't reach the real HUD;
       every request shows on the Hub; a tripwire key typed into SATI's real device gate
       raises a critical alert.
+- [ ] **Protocol 237:** from an A16, "break in" and walk ten levels: pages come back the same
+      on a second visit, a second A16 gets a different maze, there's no exit, the Hub shows
+      the depth and path, and the maze's container can't reach anything outside itself.
 - [ ] **Blitz:** Blitz from an A16 test attack; the other A16 and the A13 keep working; the
       deck shows Attention; stepping down goes to Parade rest and keeps the saved evidence.
 - [ ] **Readiness levels:** joining a new network goes to Stand To and back to Parade rest
