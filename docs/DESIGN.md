@@ -38,7 +38,7 @@ backup.)
  │              status OLED and light · mic · folding antenna                       │
  │──────────────────────────────────────────────────────────────────────────────────│
  │ LOWER DECK   computer (Linux, Docker: SATI) · NVMe · battery · 5 V rail ·        │
- │              ESP32 watchdog · USB hub · speaker · fans                            │
+ │              ESP32 watchdog · USB hubs · speaker · fans                            │
  └──────────────────────────────────────────────────────────────────────────────────┘
       T-Beam ── LoRa ──▶ Heltec V3 RNode (the A13's own) ── Bluetooth ──▶ A13 (Sideband)
       ALFA hotspot (the deck's own Wi-Fi) ───────────────────────────────────────────▶ A13, A16s nearby
@@ -109,7 +109,7 @@ case, the ESP32 watchdog parts and the 5 V converter.
 **The layers, bottom up:**
 
 1. **Lower deck** (floor to about 70 mm): the computer with its cooler and its own battery,
-   the NVMe, the bank, the 5 V converter, the ESP32 watchdog, the USB hub, the speaker and
+   the NVMe, the bank, the 5 V converter, the ESP32 watchdog, the two USB hubs, the speaker and
    the cable garage. Heavy parts
    low and toward the hinge side, so the open case doesn't tip back.
 2. **Air gap and fans** between the lower deck's parts and the panel.
@@ -145,9 +145,66 @@ is held by magnets or a few thumb screws, with a service loop in the cables that
   needs vents through the case wall (drilled, with dust filters), which ends the case
   being waterproof. Open question.
 
-**Ports and charging:** the computer's ports and one or two USB ports are reached at the
-edge of the top panel with the lid open. Charging comes in through one sealed USB-C inlet in
-the case wall, so it works with the lid shut.
+**Ports and charging:** two USB ports (one USB-C, one USB-A) are reached at the edge of the
+top panel with the lid open, for the travel drive and anything you plug in. Charging comes in
+through one sealed USB-C inlet in the case wall, so it works with the lid shut.
+
+### USB: every port counted
+
+Eleven things talk to the computer over USB, plus the screen and the power:
+
+| Device | Speed it needs | Kill switch |
+|---|---|---|
+| Lid screen (video and its power) | USB-C with DisplayPort | |
+| Power in, from the bank | USB-C | |
+| Hotspot ALFA | USB 3 | HOTSPOT |
+| Client ALFA | USB 3 | WI-FI OUT |
+| Webcam | USB 2 (fine on USB 3) | CAM |
+| Travel drive, at the edge | USB 3 | |
+| Spare port, at the edge | Either | |
+| T-Beam | USB 2 (serial) | LORA |
+| Meshtastic Heltec V4 | USB 2 (serial) | LORA |
+| ESP32 watchdog | USB 2 (serial) | |
+| Keyboard with trackpad | USB 2 | |
+| Mic | USB 2 | MIC |
+| Speaker | USB 2 | |
+
+**The plan, for a board with four USB-C slots** (the Laptop 13 has four expansion slots; how
+many the bare board has is still to confirm):
+
+```
+slot 1  USB-C card ── lid screen (video and power)
+slot 2  USB-C card ── power in from the bank
+slot 3  USB-A card ── hotspot ALFA, on its own port so the deck's network never shares a hub
+slot 4  USB-C card ── USB 3 hub, 4 ports, powered from the 5 V rail
+                        ├── client ALFA            (WI-FI OUT)
+                        ├── webcam                 (CAM)
+                        ├── edge ports: USB-C and USB-A, at the top panel's edge
+                        └── USB 2 hub, 7 ports, powered from the 5 V rail
+                              ├── T-Beam           (LORA)
+                              ├── Heltec V4        (LORA)
+                              ├── ESP32 watchdog
+                              ├── keyboard
+                              ├── mic              (MIC)
+                              ├── speaker
+                              └── one spare inside
+```
+
+- **Fast things on USB 3, slow things on USB 2.** The radios, keyboard and audio barely use
+  any bandwidth, and keeping them on their own USB 2 hub leaves the USB 3 hub for Wi-Fi, the
+  camera and the travel drive.
+- **Both hubs are powered from the always-on 5 V rail,** not from the computer, so the ALFAs
+  and radios get steady power. Together everything draws well under 3 A; the converter gives
+  16 A.
+- **The ESP32 gets a data-only cable** (its 5 V wire cut), because it's already powered from
+  the 5 V rail. Two supplies on one board can fight each other.
+- **The kill switches sit between each hub port and its device,** in that device's cable.
+- **USB 3 is noisy on 2.4 GHz.** Keep the USB 3 hub and its cables away from the Wi-Fi
+  antennas, and run the hotspot on 5 GHz (it already does).
+- **The edge USB-C port takes Framework's own expansion cards,** since they're USB-C plugs:
+  the Ethernet card plugs in there when a wired network is around.
+- **If the bare board has fewer than four slots:** the hotspot ALFA moves onto the USB 3 hub
+  first; the screen and power keep their own slots.
 
 **Printed parts:** ASA or PETG, never PLA (it softens at about 60 °C in a closed case).
 Measure every assumed dimension before printing what depends on it. CAD goes in `cad/` once
@@ -264,7 +321,7 @@ wall, car or sun ──▶ charging inlet on the case wall (USB-C, sealed cap)
                           │
 bank's second port ── USB-C PD trigger, 12 V ── fuse ── 5 V converter (always on) ──┬── ESP32 watchdog, relay
                                                                                     ├── case fans
-                                                                                    ├── powered USB hub
+                                                                                    ├── both USB hubs
                                                                                     └── USB charging ports for the phones and the A13's Heltec
 ```
 
@@ -307,7 +364,7 @@ Heltec, slowly, even with the computer off.
 | Computer (Ryzen AI 300 class) | 8-15 W light use | 45-60 W with a model answering |
 | Screen, 11.6" | 4-6 W | 8 W |
 | Fans (2) | 1-2 W | 4 W |
-| USB hub, keyboard, mic, speaker | 1-2 W | 3 W |
+| USB hubs, keyboard, mic, speaker | 1-2 W | 3 W |
 | T-Beam, ESP32, sensors, OLEDs | 1 W | 3 W |
 | Two ALFAs (hotspot and client) | 2 W | 4 W |
 | Camera (when on) | 0.5 W | 1 W |

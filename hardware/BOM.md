@@ -16,7 +16,7 @@ own list (memory is built in; 19-20 V power).
 | Memory, 64 GB | 2 × 32 GB DDR5-5600 SO-DIMM (the board has 2 sockets, up to 96 GB). Always two sticks: the graphics share the memory, and two sticks give twice the speed, which local models need | $1,050 from Framework (December 2026); compare elsewhere |
 | NVMe SSD, 2 TB | M.2 2280, PCIe 4.0 (e.g. SanDisk SN7100) | $505 from Framework (December 2026); compare elsewhere |
 | Hotspot adapter | ALFA AWUS036ACM (MediaTek MT7612U), dual-band AC1200, USB 3.0, 2 × 5 dBi antennas; the deck's own Wi-Fi (see DESIGN, "Wi-Fi") | $59.40 (Amazon, December 2026) |
-| Expansion cards | Framework's cards for the board's USB-C slots: e.g. USB-A for the radios, Ethernet for wired networks; one slot stays USB-C for the lid screen and one for power | USB-C $10, USB-A $10, HDMI $22, DisplayPort $19, Ethernet (2.5 Gbit, RTL8156) $39, microSD $19, SD $25 (Framework, December 2026) |
+| Expansion cards | Framework's cards for the board's USB-C slots: three USB-C (screen, power, the USB 3 hub) and one USB-A (the hotspot ALFA); an Ethernet card to plug into the edge USB-C port when needed | USB-C $10, USB-A $10, HDMI $22, DisplayPort $19, Ethernet (2.5 Gbit, RTL8156) $39, microSD $19, SD $25 (Framework, December 2026) |
 | Short USB cable and 2 RP-SMA extension cables | To put the ALFA under the top panel and its antennas on top | $10-20 |
 | Second ALFA AWUS036ACM | For joining outside Wi-Fi, behind the WI-FI OUT kill switch; the board's M.2 Wi-Fi slot stays empty | $59.40 (Amazon, December 2026) |
 | Webcam | Small bare USB (UVC) camera board, 1080p, for the lid above the screen | To check |
@@ -25,7 +25,10 @@ own list (memory is built in; 19-20 V power).
 | Screen, about 11.6", in the lid | Thin 11.6" 1080p portable monitor with USB-C (video and power on one cable) | $80-150 |
 | Thin flexible USB-C cable | For the run across the lid's hinge; rated for video (DisplayPort alt mode) | $15-25 |
 | Low-profile keyboard with trackpad | Low enough for the closed lid; USB | $30-60 |
-| Powered USB hub, 4-7 ports | Compact, 5 V in | $20-30 |
+| USB 3 hub, 4 ports | Compact, with a separate 5 V power input (from the rail) | $15-30 |
+| USB 2 hub, 7 ports | Compact, with a separate 5 V power input, for the radios, keyboard and audio | $15-25 |
+| Edge ports | Panel-mount USB-C and USB-A extension cables, for the top panel's edge | $10-20 |
+| Data-only USB cable | For the ESP32 (its 5 V wire cut, since the rail powers it) | $5 |
 | USB microphone | Small, for the top panel | $10-20 |
 | Speaker | Small USB-powered, in the lower deck | $10-15 |
 | USB stick, 16 GB+ | For installing Linux | $8 |
