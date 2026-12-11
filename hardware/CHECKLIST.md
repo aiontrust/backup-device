@@ -170,3 +170,12 @@ Tick each one before moving on.
 - [ ] **Lid-close test:** with the screen in the lid, the keyboard in the base and the
       antenna stowed, the lid closes with clearance; nothing presses on the screen.
 - [ ] **Heavy use with the lid open;** closed is for light use only.
+
+## The build
+
+- [ ] **Shake test:** case shut, shake it; nothing rattles or moves.
+- [ ] **Nothing shows but what you touch:** no board, hub or cable visible on the top panel.
+- [ ] **Every cable labelled at both ends.**
+- [ ] **The lid closes** with the antennas folded or off and a short drive in the port bay,
+      and the hinge bundle doesn't pinch at fully open or fully shut.
+- [ ] **The panel lifts out** on its service loop without unplugging anything.
