@@ -117,6 +117,10 @@ Tick each one before moving on.
 - [ ] **Protocol 237:** from an A16, "break in" and walk ten levels: pages come back the same
       on a second visit, a second A16 gets a different maze, there's no exit, the Hub shows
       the depth and path, and the maze's container can't reach anything outside itself.
+- [ ] **The Shining:** with the door set low for testing, reach the Gold Room from an A16:
+      it's fast; "download the keys" and try to send something out; the download stalls,
+      nothing leaves the container, the deck goes to Stand To, a fake key typed at SATI's real
+      device gate raises a critical alert, and reconnecting lands back at the first login.
 - [ ] **Blitz:** Blitz from an A16 test attack; the other A16 and the A13 keep working; the
       deck shows Attention; stepping down goes to Parade rest and keeps the saved evidence.
 - [ ] **Readiness levels:** joining a new network goes to Stand To and back to Parade rest
