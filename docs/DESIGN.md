@@ -244,6 +244,49 @@ Points for the layout:
 - Closed, the lid's 31 mm holds the screen (8-10 mm), its pad and the keyboard's height
   above the rim: the keyboard has to be low profile, or the top panel sits lower.
 
+**The pick: an 11.6" touchscreen portable monitor with one USB-C cable,** such as the
+Wimaxit M1161CT V2. One listing gives it as 274.3 × 172.7 × 7.6 mm, which fits the lid's
+281 × 208 mm with about 3 mm to spare each side and leaves about 35 mm above it for the
+camera strip. Retail listings, not the maker's spec sheet, so before buying check:
+
+- **1920 × 1080,** not 1366 × 768 (many cheap 11.6" screens are the lower one).
+- **One USB-C cable for video, power and touch** (DisplayPort over USB-C), from the board.
+- **Brightness:** listings for this size say about 220-300 nits: fine indoors and in shade,
+  hard to read in full sun. A brighter one at this size would be better if one exists.
+- **The real outline and thickness,** measured, against the measured lid.
+
+**Why touch:** with the lid open you can tap SATI's HUD and Netmap directly, which saves
+reaching for the touchpad, and it's the pointer when the keyboard is out.
+
+### The keyboard
+
+**Room on the top panel:** about 302 × 229 mm inside the case, less a few millimetres of
+edge and vent slots, so about 290 × 215 mm to share between the keyboard and everything else
+on the panel (the T-Beam, the Heltec V4, the kill switches, the OLED and light, push to talk,
+the mic, the antenna mounts and the cable garage's flap).
+
+**Height isn't the problem it looked like.** The panel sits about 20-30 mm below the rim, and
+the closed lid leaves about 20 mm more above the rim once the screen (7.6 mm) and its pad
+are in: about 40-50 mm in all. Any keyboard under about 25 mm tall fits, with room to raise
+the panel if wanted.
+
+**Width is.** Most compact keyboards with a touchpad are wider than the case (the ThinkPad
+Compact USB Keyboard is 306 mm, too wide) or deep enough to crowd out the radios.
+
+**The pick: Perixx PERIBOARD-510 H,** a small wired USB keyboard with a built-in touchpad
+and scissor keys. Perixx lists it as 230 × 160 × 17-20 mm (its own page gives both), $44.99
+(December 2026). That leaves a strip about 60 mm wide down one side for the T-Beam, the
+Heltec V4 and the kill switches, and about 55 mm across the back for the OLED, the light and
+the antenna mounts. Perixx lists Linux as "functional" rather than fully supported, so
+check the touchpad's gestures on the deck. It also has two USB ports of its own, unused.
+
+**If it feels too cramped:** a low-profile 60% keyboard (about 290 × 100 mm) with no
+touchpad, using the touchscreen to point. More room for typing, less for the radios; the
+panel layout would change.
+
+The final layout of the panel is drawn in CAD once the keyboard, screen and radios are in
+hand and measured.
+
 ### The camera
 
 A webcam in the lid, above the screen, where a laptop's would be, for video calls:
@@ -723,8 +766,9 @@ over Reticulum or Meshtastic. Design: [SECURITY-HUB.md](SECURITY-HUB.md).
 - **The computer:** the Framework Ryzen AI 9 HX 370 mainboard (recommended, $849, memory confirmed), or
   the LattePanda Sigma?
 - **Vents through the case** for running hard with the lid closed, or lid-open only?
-- **The keyboard:** low profile enough for the closed lid.
-- **The screen:** an 11.6" portable monitor, or a bare panel?
+- **The keyboard:** the Perixx PERIBOARD-510 H with its touchpad, or a 60% keyboard and the
+  touchscreen to point?
+- **The screen:** is there a brighter 11.6" touchscreen than about 300 nits?
 - **Top panel access:** magnets or thumb screws?
 - **Publishing the deck's interfaces:** stay unpublished everywhere, or publish (without a
   location) when parked at a fixed camp, so the local network can find it?
