@@ -121,6 +121,8 @@ Tick each one before moving on.
       it's fast; "download the keys" and try to send something out; the download stalls,
       nothing leaves the container, the deck goes to Stand To, a fake key typed at SATI's real
       device gate raises a critical alert, and reconnecting lands back at the first login.
+      Afterwards, the visit's photograph is on the Hub, complete, and survives the 30-day
+      log cleanup.
 - [ ] **Blitz:** Blitz from an A16 test attack; the other A16 and the A13 keep working; the
       deck shows Attention; stepping down goes to Parade rest and keeps the saved evidence.
 - [ ] **Readiness levels:** joining a new network goes to Stand To and back to Parade rest

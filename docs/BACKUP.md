@@ -34,7 +34,7 @@ backups are quick). A lost travel drive gives away nothing.
 | The Meshtastic radio's settings and keys | Exported with `meshtastic --export-config` (check that the keys are included) |
 | Configs: Reticulum, the hotspot, the firewall, the Security Hub's levels and protections, Tailscale's settings | So the rebuilt deck behaves the same |
 | Your files (home folder) | Everything you work on |
-| Security Hub evidence | Saved snapshots from attacks |
+| Security Hub evidence | Saved snapshots from attacks, and The Shining's photographs |
 
 **Not backed up:** models, Kiwix `.zim` files and map tiles. They're big and can be
 downloaded again. But a rebuild might happen somewhere with no internet, so the travel drive

@@ -251,6 +251,13 @@ send it. SATI writes it up in plain words: who it looked like, what they were af
 careful they were, and what to change, if anything, on the real deck. That report is worth
 more than a block ever is.
 
+**The photograph.** When the light goes out, the Hub freezes the whole visit into one
+record, stamped with the date and time, and files it under **The photograph**: the story,
+the evidence (every request, password, command and upload, untouched) and SATI's write-up,
+together. Each attacker who reached the Gold Room gets one, and they hang side by side in
+the Hub like the photos on the Overlook's wall. Photographs are kept until you delete them,
+unlike the ordinary 30-day logs, and they go into the backups.
+
 **The same rules as the maze, all of them:** it lives in the same locked-down container with
 no real data in it, never reaches the attacker's machine, never runs what they bring, and
 runs from templates, not SATI's model. The Gold Room is a generic server, never a real
@@ -346,7 +353,8 @@ alert; sending high and critical alerts to your phone. See [INTEGRATION.md](INTE
 ## Privacy
 
 - Alerts never leave the deck except to your own approved devices.
-- Logs are kept on the encrypted disk, 30 days, then deleted.
+- Logs are kept on the encrypted disk, 30 days, then deleted. The photographs from The
+  Shining are the exception: kept until you delete them.
 - No cloud security service: everything works offline.
 
 ## Order of work
