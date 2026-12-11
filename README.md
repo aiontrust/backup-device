@@ -10,7 +10,9 @@ or PC would. When traveling, it's the only computer.
 - **Reticulum over LoRa:** the deck has its own T-Beam RNode and the A13 its own Heltec, so
   the phone reaches SATI with no network at all; the deck bridges LoRa, Wi-Fi and Tailscale.
 - **Its own Wi-Fi:** a 5 GHz hotspot on a dedicated ALFA adapter, so phones reach SATI with no
-  outside network; the built-in card joins hotel or café Wi-Fi when there is one.
+  outside network; a second ALFA joins hotel or café Wi-Fi when there is one.
+- **Kill switches:** guarded toggles that cut the camera, the mic, the LoRa radios, outside
+  Wi-Fi and the hotspot in hardware.
 - **ATAK over Reticulum:** positions and chat on a map, between the A13 and the deck, with or
   without a network.
 - **An ESP32 watchdog:** power button, fans, temperature, battery, push to talk, status light.
