@@ -40,6 +40,17 @@ Tick each one before moving on.
 - [ ] **A model under load for 20 minutes,** and watch whether the CPU slows down from heat.
       Note tokens per second, watts and temperatures.
 
+## USB
+
+- [ ] **Count the bare board's USB-C slots,** and which charge and carry video, before
+      buying cards and hubs.
+- [ ] **Everything shows up at once:** `lsusb` lists every device (the travel drive plugged
+      in) with the hubs on the 5 V rail, and nothing drops out under load (both ALFAs busy, the camera on, a backup
+      running to the travel drive).
+- [ ] **The ESP32's cable is data-only:** its 5 V wire cut, metered before plugging in.
+- [ ] **No 2.4 GHz trouble** from the USB 3 hub: the hotspot and client stay steady with the
+      travel drive copying.
+
 ## The hotspot
 
 - [ ] **Check the ALFA can run a hotspot** before relying on it: `iw list` shows `AP` under
