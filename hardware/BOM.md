@@ -22,9 +22,9 @@ own list (memory is built in; 19-20 V power).
 | Webcam | Small bare USB (UVC) camera board, 1080p, for the lid above the screen | To check |
 | Kill switches, 5 | Guarded toggle switches with flip-up covers, two-pole (one pole cuts USB 5 V, the other tells the ESP32), rated 2 A or more | $15-30 |
 | USB cables to cut into | Short ones for each switched device, so the 5 V wire can run through its switch | $10-15 |
-| Screen, about 11.6", in the lid | Thin 11.6" 1080p portable monitor with USB-C (video and power on one cable) | $80-150 |
+| Screen, 11.6", in the lid | Touchscreen portable monitor on one USB-C cable (video, power and touch), e.g. Wimaxit M1161CT V2 (listed 274.3 × 172.7 × 7.6 mm); check it's 1920 × 1080 | $80-150 (to check) |
 | Thin flexible USB-C cable | For the run across the lid's hinge; rated for video (DisplayPort alt mode) | $15-25 |
-| Low-profile keyboard with trackpad | Low enough for the closed lid; USB | $30-60 |
+| Keyboard with touchpad | Perixx PERIBOARD-510 H: wired USB, scissor keys, 230 × 160 × 17-20 mm | $44.99 (Perixx, December 2026) |
 | USB 3 hub, 4 ports | Compact, with a separate 5 V power input (from the rail) | $15-30 |
 | USB 2 hub, 7 ports | Compact, with a separate 5 V power input, for the radios, keyboard and audio | $15-25 |
 | Edge ports | Panel-mount USB-C and USB-A extension cables, for the top panel's edge | $10-20 |

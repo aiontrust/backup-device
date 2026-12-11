@@ -155,6 +155,11 @@ Tick each one before moving on.
       keyboard, the T-Beam's connector positions.
 - [ ] **Print in ASA or PETG,** never PLA.
 - [ ] **Test-fit each printed part** with the real board before fixing anything.
+- [ ] **The screen before buying:** 1920 × 1080, one USB-C cable for video, power and touch,
+      and its measured outline fits the measured lid with the camera strip above it.
+- [ ] **The keyboard on the deck:** the touchpad's taps, two-finger scroll and drag all work
+      on Linux; mock up the top panel in cardboard with the keyboard, both radios and the
+      switches before drawing it in CAD.
 - [ ] **Measure the lid** before choosing the screen: inside length and width, depth above
       the base rim, corner radius, the gasket's width, the hinge side. The design assumes
       about 281 × 208 mm of flat area and 31 mm of depth.
