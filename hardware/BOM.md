@@ -114,6 +114,7 @@ NAS) and SATI can answer them and pass messages to and from Reticulum. See [../d
 kill switch bracket; ASA or PETG | $30-50 |
 | Magnets or thumb screws | For lifting the top panel out | $10 |
 | M3 heat-set inserts, screws, standoffs | | $15 |
+| Cable tidying | Braided sleeve for the hinge, printed cable channels and clips, heat-shrink cable labels | $15-25 |
 
 ## Rough totals (without the mainboard and its cooling)
 
@@ -134,7 +135,7 @@ See [../docs/BACKUP.md](../docs/BACKUP.md).
 | Cloud storage (optional) | An encrypted copy when there's internet | Monthly, by size |
 - Watchdog, companion and fans: about $70-100.
 - Radios: about $105-200, plus about $35-60 for the Meshtastic Heltec V4.
-- Case: about $95-125.
+- Case: about $110-150.
 
 Already own the Heltec V3 or the T-Beam? Take them off.
 

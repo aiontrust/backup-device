@@ -145,8 +145,9 @@ is held by magnets or a few thumb screws, with a service loop in the cables that
   needs vents through the case wall (drilled, with dust filters), which ends the case
   being waterproof. Open question.
 
-**Ports and charging:** two USB ports (one USB-C, one USB-A) are reached at the edge of the
-top panel with the lid open, for the travel drive and anything you plug in. Charging comes in
+**Ports and charging:** two USB ports (one USB-C, one USB-A) sit in a recessed bay at the
+back-right of the top panel, reached with the lid open, for the travel drive and anything you
+plug in. Charging comes in
 through one sealed USB-C inlet in the case wall, so it works with the lid shut.
 
 ### USB: every port counted
@@ -284,8 +285,8 @@ check the touchpad's gestures on the deck. It also has two USB ports of its own,
 touchpad, using the touchscreen to point. More room for typing, less for the radios; the
 panel layout would change.
 
-The final layout of the panel is drawn in CAD once the keyboard, screen and radios are in
-hand and measured.
+Where everything goes is drawn to scale under "Build quality" below; the CAD is drawn once
+the keyboard, screen and radios are in hand and measured.
 
 ### The camera
 
@@ -299,6 +300,67 @@ A webcam in the lid, above the screen, where a laptop's would be, for video call
 - **It has no microphone of its own** (or its mic is left unused): the top panel's mic does
   calls, so there's one mic to switch off, not two.
 - To measure: the board's size against the lid's depth beside the screen.
+
+### Build quality: a clean deck, not a pile
+
+The aim is a deck that looks built, not stuffed: clean like a finished product, solid like a
+field case, and tidy inside when the panel comes out. The thing to avoid is the common
+cyberdeck where every board, cable and adapter is visible and loose in the case.
+
+![The top panel and lid, drawn to scale](images/panel-layout.svg)
+
+*The top panel and lid at true proportions (sizes from listings and the case spec, to measure
+before printing). Dashed blue: cables under the panel.*
+
+**Look:** the tan Apache 2800 with black framing inside: every printed plate, the top panel,
+the lid's bezel plate and the strips are black (ASA or PETG). One accent colour, used only
+for what you act on (the kill switch guards, push to talk, the port bay's rim, the camera
+shutter); everything else black. Labels are engraved or printed into the plates, never
+stickers. It looks like a sibling of the Apache NAS (same case, same black framing), with its
+own layout: keyboard and screen up front, switches and ports along the back.
+
+**The top panel, front to back** (see the drawing):
+
+- **Keyboard,** front-left, in a pocket so it sits flush with the plate: the Perixx
+  PERIBOARD-510 H, 230 × 160 mm.
+- **Side column,** about 60 mm wide on the right: windows for the T-Beam's OLED and the
+  Heltec V4's screen, the radio light, push to talk, and the cable garage's flap at the
+  front-right corner.
+- **Back strip,** about 55 mm deep along the hinge: the five guarded kill switches in a row
+  with their names engraved under them, the watchdog's status OLED and light, the mic grille,
+  the four antenna mounts (T-Beam, Heltec V4 and the hotspot ALFA's two), and the port bay.
+
+**Rules for the build:**
+
+1. **Nothing loose.** Every part is screwed down: M3 screws into heat-set inserts in the
+   printed mounts, never tape, glue or zip ties alone. Foam is padding only, never what holds
+   a part. Before closing up, the shake test: hold the case shut and shake it; nothing
+   rattles or moves.
+2. **Only what you touch shows.** The radio boards, hubs, ALFAs and the ESP32 live under the
+   panel. Their screens and lights show through windows cut in the plate.
+3. **The ports are recessed.** The edge USB-C and USB-A sit in a bay set into the panel, with
+   its rim in the accent colour and each port labelled, so plugs don't stick up past the rim
+   and the lid closes over anything left plugged in (a short drive; a long cable comes out
+   first).
+4. **A bezel plate in the lid.** One black plate covers the whole flat area of the lid: an
+   opening cut to the screen's active area, the camera strip with its shutter above it. The
+   screen's own edges and its mount are hidden behind it.
+5. **No cable crosses the top.** Cables run under the panel toward the back, in printed
+   channels and clips along the back strip, with a service loop where the panel lifts out.
+   The screen and camera cables run under the bezel plate down one side and cross the hinge
+   in one bundle, in a braided sleeve, with a loose loop that doesn't pinch.
+6. **Every cable labelled at both ends,** and coloured by job where it can be: power, USB
+   data, antenna coax. A cable that's unplugged for service goes back where it came from.
+7. **Antennas fold or come off before closing.** Their mounts sit along the hinge edge, where
+   they're out of the way of the keyboard and clear of the lid when folded.
+
+**Later, maybe:** an aluminium top plate, cut and anodised black, in place of the printed one,
+once the layout is proven in plastic.
+
+**What depends on measuring:** the screen's active area (for the bezel opening), the charger
+(for the garage and its flap), the antennas folded under the closed lid, and the room under
+the back strip for the cable channel. The drawing is updated, and the CAD drawn, once they're
+measured.
 
 ## The ESP32 watchdog and companion
 
