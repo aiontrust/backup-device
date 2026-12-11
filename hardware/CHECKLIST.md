@@ -44,11 +44,11 @@ Tick each one before moving on.
 
 - [ ] **Check the ALFA can run a hotspot** before relying on it: `iw list` shows `AP` under
       "Supported interface modes" for its interface.
-- [ ] **NetworkManager leaves it alone:** the ALFA listed in `unmanaged-devices`; the
-      built-in card still joins networks.
+- [ ] **NetworkManager leaves it alone:** the hotspot ALFA listed in `unmanaged-devices`;
+      the client ALFA still joins networks.
 - [ ] **5 GHz on a non-DFS channel** (36-48 or 149-165), WPA2/WPA3, then an A16 joins and opens
       SATI's HUD with the deck's internet off.
-- [ ] **With outside Wi-Fi on the built-in card,** the A16 on the hotspot reaches the internet
+- [ ] **With outside Wi-Fi on the client ALFA,** the A16 on the hotspot reaches the internet
       through the deck; turn the outside Wi-Fi off and the A16 still reaches SATI.
 
 ## The watchdog
@@ -98,6 +98,11 @@ Tick each one before moving on.
 - [ ] **A new device shows as new** until it's named.
 
 ## Security
+
+- [ ] **Each kill switch:** off, the device is gone (`lsusb` doesn't list it; the camera app
+      finds no camera; `rnstatus` shows the T-Beam down); on again, it comes back and `rnsd`
+      and the Meshtastic link reconnect by themselves. The OLED shows each switch's position.
+- [ ] **The deck's T-Beam has no cell in it,** so LORA off really is off.
 
 - [ ] **Firewall before the first outside network:** from another device on the same
       network, a port scan of the deck finds nothing open, and the Hub shows the scan.

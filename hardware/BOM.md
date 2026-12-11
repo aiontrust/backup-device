@@ -18,7 +18,10 @@ own list (memory is built in; 19-20 V power).
 | Hotspot adapter | ALFA AWUS036ACM (MediaTek MT7612U), dual-band AC1200, USB 3.0, 2 × 5 dBi antennas; the deck's own Wi-Fi (see DESIGN, "Wi-Fi") | $59.40 (Amazon, December 2026) |
 | Expansion cards | Framework's cards for the board's USB-C slots: e.g. USB-A for the radios, Ethernet for wired networks; one slot stays USB-C for the lid screen and one for power | USB-C $10, USB-A $10, HDMI $22, DisplayPort $19, Ethernet (2.5 Gbit, RTL8156) $39, microSD $19, SD $25 (Framework, December 2026) |
 | Short USB cable and 2 RP-SMA extension cables | To put the ALFA under the top panel and its antennas on top | $10-20 |
-| Wi-Fi + Bluetooth card | M.2 2230 card the board supports (e.g. AMD RZ717 or Intel AX210), with antennas | $20-35 |
+| Second ALFA AWUS036ACM | For joining outside Wi-Fi, behind the WI-FI OUT kill switch; the board's M.2 Wi-Fi slot stays empty | $59.40 (Amazon, December 2026) |
+| Webcam | Small bare USB (UVC) camera board, 1080p, for the lid above the screen | To check |
+| Kill switches, 5 | Guarded toggle switches with flip-up covers, two-pole (one pole cuts USB 5 V, the other tells the ESP32), rated 2 A or more | $15-30 |
+| USB cables to cut into | Short ones for each switched device, so the 5 V wire can run through its switch | $10-15 |
 | Screen, about 11.6", in the lid | Thin 11.6" 1080p portable monitor with USB-C (video and power on one cable) | $80-150 |
 | Thin flexible USB-C cable | For the run across the lid's hinge; rated for video (DisplayPort alt mode) | $15-25 |
 | Low-profile keyboard with trackpad | Low enough for the closed lid; USB | $30-60 |
@@ -75,7 +78,7 @@ The same board, relay and sensor as the Apache NAS watchdog, so spares are share
 | Part | Example | Price |
 |---|---|---|
 | Full RNode: LilyGO T-Beam, 915 MHz | v1.1 (what the unsigned.io guide uses) or T-Beam Supreme | $35-50 |
-| 18650 cell for the T-Beam | A protected, name-brand cell | $8-12 |
+| 18650 cell for the T-Beam | Not for the deck: its T-Beam runs from USB only, so the LORA kill switch really turns it off. Only if the T-Beam is ever used on its own | $8-12 |
 | Adafruit NeoPixel for the T-Beam | Status light | $2-5 |
 | Small OLED for the T-Beam | 0.96" SSD1306, I2C (the guide's wiring: SCL to pin 22, SDA to pin 21, RST to pin 13) | $5-8 |
 | Tactical-style 915 MHz antenna | With the right connector for the board (SMA or IPEX pigtail) | $15-30 |
@@ -104,14 +107,15 @@ NAS) and SATI can answer them and pass messages to and from Reticulum. See [../d
 | Part | Example | Price |
 |---|---|---|
 | Apache 2800 case | Harbor Freight | $40-50 |
-| Printed parts | Lower deck mounts, fan ducts, the removable top panel, the lid screen mount, the lid stay, the cable garage and its flush flap; ASA or PETG | $30-50 |
+| Printed parts | Lower deck mounts, fan ducts, the removable top panel, the lid screen mount, the lid stay, the cable garage and its flush flap, the camera strip with its shutter, the
+kill switch bracket; ASA or PETG | $30-50 |
 | Magnets or thumb screws | For lifting the top panel out | $10 |
 | M3 heat-set inserts, screws, standoffs | | $15 |
 
 ## Rough totals (without the mainboard and its cooling)
 
-- Memory, storage, screen, keyboard, hotspot adapter and the rest of phase 1: about
-  $1,800-2,000 at Framework's December 2026 memory and storage prices (64 GB is $1,050,
+- Memory, storage, screen, keyboard, both ALFAs, the kill switches and the rest of phase 1:
+  about $1,850-2,100 plus the webcam, at Framework's December 2026 memory and storage prices (64 GB is $1,050,
   2 TB is $505). Memory is the biggest cost now, more than the board.
 - Phones: $39.88 each.
 - Power and charging: about $380-635 plus the board battery, and a second bank if wanted.

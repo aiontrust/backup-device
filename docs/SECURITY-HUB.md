@@ -32,7 +32,7 @@ waiting, so you see it with the screen off.
 
 ## What it watches
 
-**Outside networks** (the built-in card on hotel or café Wi-Fi). This is where most trouble
+**Outside networks** (the client ALFA on hotel or café Wi-Fi). This is where most trouble
 comes from.
 
 - **A firewall that says no:** nothing on the deck answers from an outside network. Every
@@ -69,6 +69,8 @@ comes from.
   types by itself): blocked until you allow them (USBGuard).
 - **Unexpected programs listening** on a port, or Docker containers that aren't SATI's.
 - **System files changed** outside updates (a file-integrity check, run daily).
+- **The kill switches:** where each one is, and a critical alert if a device shows up while
+  its switch is off.
 - **Updates waiting,** and whether disk encryption is on (it always should be).
 - **Backups:** how old each copy is, and any that failed ([BACKUP.md](BACKUP.md)).
 
@@ -103,7 +105,7 @@ Each action asks you to confirm, is logged, and can be undone from the same scre
 | Slow them down | Limits how fast that address (or every address on that network) can reach SATI's HUD and the deck's other services, so a scan crawls instead of running |
 | Quicksand | Sends that address into the deck's quicksand (below): it never reaches anything real again, and every move it makes is logged |
 | Kick off the hotspot | Disconnects that device and refuses it until you allow it again |
-| Leave this network | Turns off the built-in card's outside Wi-Fi |
+| Leave this network | Turns off the client ALFA's outside Wi-Fi (the WI-FI OUT kill switch does it by hand) |
 | Drop this interface | Disconnects a discovered Reticulum interface and ignores it |
 | Allow this USB device | Lets a blocked USB device in |
 | Protocol 237 | Lets that address "break in" to the quicksand's fake login, into a maze with no bottom (below) |

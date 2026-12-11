@@ -64,7 +64,7 @@ Candidates:
 | CPU / GPU | Ryzen AI 5 340 to AI 9 HX 370; Radeon 800M graphics (890M on the HX 370) | Intel Core i5-1340P, 12 cores; Intel Iris Xe (80 EU) | Ryzen 9 7945HX (mobile, desktop-class power); small Radeon graphics |
 | Memory | **2 × DDR5-5600 SO-DIMM sockets, up to 96 GB** (bought with it or your own) | Up to 32 GB LPDDR5-6400 | Not read |
 | Storage | M.2 2280 NVMe | 2 × M.2 NVMe (PCIe 4.0 and 3.0) | Not read |
-| Wi-Fi | M.2 slot for a Wi-Fi card | M.2 E-key slot (AX210); card not included | Not read |
+| Wi-Fi | M.2 slot for a Wi-Fi card (left empty on the deck; see Wi-Fi) | M.2 E-key slot (AX210); card not included | Not read |
 | Video | USB-C with DisplayPort; HDMI and DP expansion cards | HDMI 2.1, 2 × Thunderbolt 4, **internal eDP connector** | Not read |
 | Power | USB-C PD | 19-20 V DC jack (5.5 × 2.5 mm), plus a USB-C input (PD not stated) | Not read |
 | Extras | Its own fan and heatsink module; ports are Framework expansion cards in its USB-C slots (USB-C, USB-A, HDMI, DP, Ethernet, 250 GB and 1 TB storage, microSD, SD) | **ATmega32U4 with GPIO on board**; 2 × 2.5 GbE | 170 × 170 mm |
@@ -117,8 +117,8 @@ case, the ESP32 watchdog parts and the 5 V converter.
    RNode (the deck's own node) with its OLED and NeoPixel showing, the push-to-talk button,
    the watchdog's status OLED and light, the mic, the Meshtastic Heltec V4, the antennas
    (the T-Beam's, the Heltec V4's and the hotspot's two Wi-Fi antennas) on mounts that fold
-   flat, and the ALFA hotspot adapter underneath.
-4. **Lid:** the screen.
+   flat, the row of kill switches, and both ALFA adapters underneath.
+4. **Lid:** the screen and the camera above it.
 
 **The cable garage:** a hidden compartment so the charging kit never gets left behind: the
 two-port wall charger, a USB-C cable long enough to reach a wall socket, and the car charger.
@@ -187,6 +187,19 @@ Points for the layout:
 - Closed, the lid's 31 mm holds the screen (8-10 mm), its pad and the keyboard's height
   above the rim: the keyboard has to be low profile, or the top panel sits lower.
 
+### The camera
+
+A webcam in the lid, above the screen, where a laptop's would be, for video calls:
+
+- **A small bare USB camera board** (UVC, so Linux needs no driver; 1080p), set into a
+  printed strip across the top of the lid. A thin USB cable runs beside the screen's cable
+  along the hinge side.
+- **A sliding shutter** printed into the strip: a quick way to block the lens without
+  reaching for the kill switch.
+- **It has no microphone of its own** (or its mic is left unused): the top panel's mic does
+  calls, so there's one mic to switch off, not two.
+- To measure: the board's size against the lid's depth beside the screen.
+
 ## The ESP32 watchdog and companion
 
 The computer has no pins for buttons, lights or fans, so an ESP32 does the physical side.
@@ -202,6 +215,7 @@ is off.
 | Push to talk | A button on the top panel, to GND | GPIO27, internal pull-up |
 | Status light | One NeoPixel on the top panel | a free GPIO, e.g. GPIO25 |
 | Case opened (for the Security Hub) | Two magnet (reed) switches, one on the lid, one on the top panel, to GND | e.g. GPIO32 and GPIO33, internal pull-ups |
+| Kill switch positions (read only) | The second pole of each kill switch | GPIO34, 35, 36, 39 and one more free pin; input-only pins, so external pull-ups |
 | Status screen, always on | 0.96" SSD1306 OLED, same I2C bus | GPIO21/22 |
 | Battery gauge | INA219 or INA226, same I2C bus | GPIO21/22 |
 | Position and time | A UART GNSS module with a patch antenna (u-blox M8/M10 class, or a Quectel L76K / ATGM336H), under the top panel with sky view when the lid is open | GPIO16 RX ← module TX, GPIO17 TX → module RX (UART2), 3V3 |
@@ -295,8 +309,9 @@ Heltec, slowly, even with the computer off.
 | Fans (2) | 1-2 W | 4 W |
 | USB hub, keyboard, mic, speaker | 1-2 W | 3 W |
 | T-Beam, ESP32, sensors, OLEDs | 1 W | 3 W |
-| ALFA hotspot | 1 W | 2 W |
-| **Total** | **about 16-27 W** | **about 80 W** |
+| Two ALFAs (hotspot and client) | 2 W | 4 W |
+| Camera (when on) | 0.5 W | 1 W |
+| **Total** | **about 17-29 W** | **about 83 W** |
 
 About 4-6 hours of light use on a 99 Wh bank, more with the board's own battery (to
 measure); much less with a model working hard. Heavy
@@ -313,22 +328,25 @@ SATI, Reticulum and ATAK with no internet at all.
 | Job | Radio | Why |
 |---|---|---|
 | **The deck's hotspot** (access point) | **ALFA AWUS036ACM** (MediaTek MT7612U), USB, two 5 dBi antennas on RP-SMA | The standard pick for a Linux 5 GHz hotspot in morrownr's USB-WiFi guide ("excellent for 5 GHz AP mode", "very solid, stable"); its driver has been in Linux for years; about 2 W (400 mA at most). 2.4 and 5 GHz, Wi-Fi 5: enough for phones. |
-| **Joining outside Wi-Fi** (hotel, café) for internet | The computer's own built-in card | Joining a network is what every card does well. |
+| **Joining outside Wi-Fi** (hotel, café) for internet | **A second ALFA AWUS036ACM**, USB, its antennas under the top panel | The same proven adapter, so spares swap; and being USB, it can sit behind a kill switch, which a card inside the board can't. The board's M.2 Wi-Fi slot stays empty: no radio in the deck that can't be switched off by hand. |
 
 - **Why two:** one radio can run a hotspot and join a network at the same time only on the
   outside network's channel, so when that network changes channel or drops, the hotspot
   drops too. With its own radio, the deck's network never depends on anything outside.
 - **When outside Wi-Fi is there,** the deck shares its internet with the phones (NAT from the
-  built-in card to the hotspot), and Tailscale and Claude work as at home. **When it isn't,**
+  client ALFA to the hotspot), and Tailscale and Claude work as at home. **When it isn't,**
   everything on the deck still works over the hotspot.
 - **Settings:** 5 GHz on a non-DFS channel (36-48 or 149-165 in the US), WPA2/WPA3, a 2.4 GHz
   fallback for devices that need it. `hostapd` runs the hotspot; NetworkManager is told to
-  leave the ALFA alone (`unmanaged-devices=interface-name:<the ALFA's name>`) and keeps
-  managing the built-in card.
+  leave the hotspot ALFA alone (`unmanaged-devices=interface-name:<its name>`) and manages the
+  client ALFA.
 - **Reticulum** finds the phones on the hotspot by itself (its AutoInterface), so Sideband on
   any phone on the deck's network reaches SATI with no setup.
-- **Antennas:** the ALFA's two antennas mount on the top panel next to the T-Beam's, upright
-  when in use; the adapter sits under the panel on a short USB cable.
+- **Antennas:** the hotspot ALFA's two antennas mount on the top panel next to the T-Beam's,
+  upright when in use; both adapters sit under the panel on short USB cables, the client's
+  antennas under the plastic panel (Wi-Fi passes through it).
+- **No Bluetooth on the deck.** Nothing needs it: the keyboard is USB and the A13 pairs with
+  its own Heltec, not the deck.
 
 **Not for the hotspot:**
 
@@ -530,7 +548,7 @@ settings only, because amateur bands don't allow encryption.
 | Local models | LM Studio (SATI's offline default) or Ollama, on the host with GPU acceleration | Plus nomic-embed-text for the library |
 | Data | Neon online; SQLite offline (SATI's own fallback) | |
 | Radio | `rns`, `lxmf`, `rnsd`, SATI's Reticulum service, MeshChat | On the host, beside Docker |
-| Hotspot | `hostapd` on the ALFA, NAT to the built-in card, a DHCP server (e.g. `dnsmasq`) | On the host |
+| Hotspot | `hostapd` on the hotspot ALFA, NAT to the client ALFA, a DHCP server (e.g. `dnsmasq`) | On the host |
 | Meshtastic | The deck's Meshtastic link (the `meshtastic` Python library) holding the Heltec V4; SATI's Meshtastic side | On the host; the link in this repo, `software/meshlink/` |
 | Netmap | A collector service and its app window, every device and link on one screen | This repo, `software/netmap/`; see [NETMAP.md](NETMAP.md) |
 | Security | nftables firewall, USBGuard, Suricata, a file-integrity check; the Security Hub service and its view | This repo, `software/security-hub/`; see [SECURITY-HUB.md](SECURITY-HUB.md) |
@@ -578,8 +596,8 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 - SATI's own rules still hold: its device gate, `docker-guard`, and the terminal and code
   running only on the deck itself.
 - The hotspot uses WPA2/WPA3 with a strong passphrase; SATI's device gate still asks every
-  phone for its device key. The built-in card joins outside networks only when wanted, and
-  Bluetooth is on only for a Bluetooth keyboard.
+  phone for its device key. The client ALFA joins outside networks only when wanted. There's
+  no Bluetooth.
 - Over Reticulum, SATI answers only approved identities, chat only; bridging passes others'
   traffic only as encrypted packets it can't read.
 - Over Meshtastic, SATI answers and passes on only direct messages from approved nodes; never
@@ -589,6 +607,36 @@ SATI's keys now travel with the deck (`.env`: Anthropic, Google, Neon), so:
 - **A firewall from day one:** nothing on the deck answers from an outside network (hotel or
   café Wi-Fi); the hotspot and the tailnet reach only SATI's HUD, Reticulum and the TAK
   server. Unknown USB devices are blocked until allowed.
+
+### Kill switches
+
+Software can be fooled; a wire that isn't connected can't. A row of switches on the top
+panel cuts the power to each thing that can see, hear or transmit, so it's gone from the
+computer entirely, whatever the software thinks:
+
+| Switch | Cuts | When it's off |
+|---|---|---|
+| **CAM** | The camera's USB power | No camera exists, to any program |
+| **MIC** | The mic's USB power | No microphone exists; push to talk does nothing |
+| **LORA** | The T-Beam's and the Meshtastic Heltec V4's USB power | The deck is silent on both LoRa networks |
+| **WI-FI OUT** | The client ALFA's USB power | The deck can't join, or be reached from, any outside network |
+| **HOTSPOT** | The hotspot ALFA's USB power | The deck's own Wi-Fi is gone |
+
+- **Guarded toggles,** each with a flip-up cover, so a bag or a knee can't switch one by
+  accident, and so you can tell by touch which way each one is set.
+- **How they cut:** each switch breaks the 5 V power wire in that device's USB cable. With no
+  power, the device simply isn't there. No firmware or driver can turn it back on.
+- **The deck's T-Beam has no battery of its own,** so cutting its USB really turns it off.
+  (A T-Beam can take an 18650 cell; the deck's runs from USB only.)
+- **The ESP32 reads where each switch is** through a second set of contacts, only reading,
+  never switching. The status OLED, Netmap and the Security Hub show "CAM off (switch)".
+- **The Security Hub watches them:** a device showing up while its switch is off is a
+  critical alert (something's been rewired), and flipping one while the deck is locked is
+  noted.
+- **All five off** is a hardware lockdown: no camera, no mic, nothing transmitting. SATI,
+  the screen and the keyboard still work, offline.
+- The GNSS module only listens, so it has no switch; the ESP32 can turn it off in software
+  if wanted.
 
 ### The Security Hub
 
