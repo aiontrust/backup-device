@@ -183,7 +183,8 @@ asked for, from a seed made for that attacker:
 - **No way out, by design.** There's no goal anywhere in it. Each page has a few doors:
   most lead deeper, some loop quietly back to a level they've already been through, a few
   are dead ends. The loops make it a maze rather than a tunnel, and the generator never
-  creates an exit, so it can't be solved, only walked.
+  creates an exit, so it can't be solved, only walked. The only way "out" is a door the
+  deck opens on purpose, and it leads to The Shining (below).
 - **Always one more door.** Every level hints at the next ("the real backups are on the
   archive server"), so there's always a reason to keep going.
 
@@ -210,6 +211,64 @@ they used. SATI reads the trail and tells you what they were after.
   attack back, no booby-trapped files, no decompression bombs. It only wastes their time.
 - Web only for now. If SSH is ever opened, a ready-made fake shell (such as Cowrie) could do
   the same job there.
+
+### The Shining: the last room
+
+Nobody solves the maze, but a patient attacker eventually gives up and leaves, taking what
+they know with them. The Shining keeps them instead. After enough depth and time in Protocol
+237 (you set how much), the deck opens one door on purpose: the way out. They've made it.
+
+**The calm.** Past the door is the Gold Room: everything they came for, laid out in radiant
+light. A console that answers as the most powerful account on the machine. A vault of keys.
+Backups, passwords, the lot. And it's fast: the tarpit lets go, pages snap back instantly,
+nothing refuses them. After hours in the maze, it feels like real success, and that's the
+point. Someone who thinks they've won stops being careful, and shows what they really
+wanted:
+
+- what they look for first (keys, files, other machines, a way to stay);
+- what they try to take, and where they try to send it;
+- the tools they bring in, kept as evidence, never run.
+
+**Then The Shining takes over.** The moment they reach for the prize (download the keys,
+copy the backups, set up a way back in, try to send anything out):
+
+1. **Everything slows again,** harder than before. Downloads crawl to a stop partway.
+2. **What they took is poison to them, not to anyone else:** every "key" and password in the
+   Gold Room is a tripwire. If any ever shows up at the real deck, it's a critical alert and
+   that source goes straight back into the quicksand.
+3. **Nothing leaves.** The Gold Room has no way to the outside: every attempt to send data out
+   is recorded (where to, how much) and goes nowhere.
+4. **The light goes out.** The room goes quiet and still. Pages stop answering but the
+   connection stays open, so their tools wait. When they finally reconnect, they're back at
+   the first fake login, as if none of it happened. The address stays in the quicksand for
+   good.
+5. **The deck goes to Stand To** by itself, raises a critical alert, and tells your phones.
+   The Hub suggests a Blitz; you decide.
+
+**What you get:** the whole visit as one story on the Hub, from the first probe through the
+maze to the Gold Room: every password, command, file they wanted and place they tried to
+send it. SATI writes it up in plain words: who it looked like, what they were after, how
+careful they were, and what to change, if anything, on the real deck. That report is worth
+more than a block ever is.
+
+**The photograph.** When the light goes out, the Hub freezes the whole visit into one
+record, stamped with the date and time, and files it under **The photograph**: the story,
+the evidence (every request, password, command and upload, untouched) and SATI's write-up,
+together. Each attacker who reached the Gold Room gets one, and they hang side by side in
+the Hub like the photos on the Overlook's wall. Photographs are kept until you delete them,
+unlike the ordinary 30-day logs, and they go into the backups.
+
+**The gallery** is styled as a grand old mountain hotel: a long wood-panelled wall in warm,
+faded light, each photograph in an old frame, sepia-toned, with a small brass plaque under
+it (the date, how deep they got, how long they stayed). A bold geometric carpet runs along
+the bottom in deep red and orange. Tap a photograph to open the visit. All original art,
+drawn for the Hub: the film's look as the inspiration, never its stills or images.
+
+**The same rules as the maze, all of them:** it lives in the same locked-down container with
+no real data in it, never reaches the attacker's machine, never runs what they bring, and
+runs from templates, not SATI's model. The Gold Room is a generic server, never a real
+company's. The Shining only ever happens inside the decoy; a real break-in on the real deck
+is a job for the Blitz and Lockdown.
 
 ### Blitz: everything at once
 
@@ -286,8 +345,8 @@ All on the deck, in this repo (`software/security-hub/`), since it's about this 
   disk.
 - **Responses** go through a small helper that can do only the actions in the table above,
   nothing else, so the app itself doesn't run as root.
-- **Protocol 237:** the maze generator, part of the same decoy service, in its own
-  locked-down container.
+- **Protocol 237 and The Shining:** the maze generator and the Gold Room, part of the same
+  decoy service, in its own locked-down container.
 - **The quicksand:** a small decoy service in this repo for the tarpit and honeypot pages
   (and a ready-made SSH tarpit, such as `endlessh`, if SSH is ever exposed), behind firewall
   rules that send only the chosen addresses to it.
@@ -300,7 +359,8 @@ alert; sending high and critical alerts to your phone. See [INTEGRATION.md](INTE
 ## Privacy
 
 - Alerts never leave the deck except to your own approved devices.
-- Logs are kept on the encrypted disk, 30 days, then deleted.
+- Logs are kept on the encrypted disk, 30 days, then deleted. The photographs from The
+  Shining are the exception: kept until you delete them.
 - No cloud security service: everything works offline.
 
 ## Order of work

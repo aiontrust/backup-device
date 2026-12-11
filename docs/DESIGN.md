@@ -602,7 +602,10 @@ asked first) and protections you switch on that then act by themselves (stop pro
 limit, guard the login, strangers wait, quicksand for scanners). **Quicksand** is a tarpit
 and honeypot together: an attacker gets slow, fake pages while the deck logs every move.
 **Protocol 237** lies behind its fake login: a generated maze of ever-deeper fake levels,
-each with another login, different for each attacker and with no way out.
+each with another login, different for each attacker and with no way out. **The Shining** is
+its last room: after enough time in the maze the deck lets them "win", into a fast, calm Gold
+Room where they show what they really wanted; when they reach for it, everything they took
+turns out to be tripwires, nothing leaves, and the lights go out.
 **Blitz** throws everything at one attacker at once while your own devices keep working;
 it never attacks back. Four levels of readiness set how watchful the deck is: **At ease**,
 **Parade rest** (outside networks), **Stand To** (early warning: a new network, the deck
