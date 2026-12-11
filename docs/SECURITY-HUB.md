@@ -258,6 +258,12 @@ together. Each attacker who reached the Gold Room gets one, and they hang side b
 the Hub like the photos on the Overlook's wall. Photographs are kept until you delete them,
 unlike the ordinary 30-day logs, and they go into the backups.
 
+**The gallery** is styled as a grand old mountain hotel: a long wood-panelled wall in warm,
+faded light, each photograph in an old frame, sepia-toned, with a small brass plaque under
+it (the date, how deep they got, how long they stayed). A bold geometric carpet runs along
+the bottom in deep red and orange. Tap a photograph to open the visit. All original art,
+drawn for the Hub: the film's look as the inspiration, never its stills or images.
+
 **The same rules as the maze, all of them:** it lives in the same locked-down container with
 no real data in it, never reaches the attacker's machine, never runs what they bring, and
 runs from templates, not SATI's model. The Gold Room is a generic server, never a real
